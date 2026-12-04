@@ -1,0 +1,22 @@
+{%- liquid
+  assign hex_red = red | default: '#E4545B'
+  assign hex_gray = gray | default: '#B9BCC2'
+  assign hex_dark_panel = dark_panel | default: '#3A3633'
+  assign hex_light = light | default: '#F7F3E8'
+  assign hex_ink = ink | default: '#25211D'
+-%}
+<svg
+  class="hex-art"
+  viewBox="0 0 400 440"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  {% if alt != blank %}role="img" aria-label="{{ alt | escape }}"{% else %}aria-hidden="true"{% endif %}
+  focusable="false"
+>
+  <polygon points="200,20 280,66 280,158 200,204 120,158 120,66" fill="{{ hex_red }}"></polygon>
+  <polygon points="120,158 200,204 200,296 120,342 40,296 40,204" fill="{{ hex_gray }}"></polygon>
+  <polygon points="280,158 360,204 360,296 280,342 200,296 200,204" fill="{{ hex_dark_panel }}" stroke="{{ hex_light }}" stroke-width="3"></polygon>
+  <polygon points="200,296 280,342 280,434 200,480 120,434 120,342" fill="{{ hex_red }}"></polygon>
+  <circle cx="200" cy="112" r="26" fill="{{ hex_light }}"></circle>
+  <circle cx="200" cy="112" r="11" fill="{{ hex_ink }}"></circle>
+</svg>

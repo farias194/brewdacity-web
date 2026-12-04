@@ -1,0 +1,78 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- liquid
+  assign has_facets = false
+  if collection.filters.size > 0 or collection.sort_options.size > 1
+    assign has_facets = true
+  endif
+-%}
+
+<section class="section">
+  <div class="wrap">
+    <div class="collection-hero">
+      <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-hero__desc rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="collection-layout{% unless has_facets %} collection-layout--full{% endunless %}">
+        {%- if has_facets -%}
+          <aside class="collection-facets">
+            {% render 'facets', collection: collection %}
+          </aside>
+        {%- endif -%}
+
+        <div class="collection-main">
+          <div class="collection-toolbar">
+            <p class="collection-count">
+              {{ 'collection.products_count' | t: count: collection.products_count }}
+            </p>
+          </div>
+
+          {%- if collection.products.size > 0 -%}
+            <div class="product-grid">
+              {%- for product in collection.products -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <div class="empty-state">
+              <h2>{{ 'collection.empty' | t }}</h2>
+              <p>{{ 'collection.empty_note' | t }}</p>
+              <a class="button button--outline" href="{{ collection.url }}">
+                {{ 'collection.clear_all' | t }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24
+    },
+    {
+      "type": "paragraph",
+      "content": "Filtering and sorting use Shopify's native storefront filters. Add filters to this collection under Online Store > Navigation > Collection and search filters."
+    }
+  ]
+}
+{% endschema %}

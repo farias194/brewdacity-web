@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewdacity preview</title>
+<link rel="stylesheet" href="../brewdacity-theme/assets/base.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F7F3E8;--surface:#FFFFFF;--ink:#2A2118;--muted:#5E5446;--line:#D9D0BC;
+  --cobalt:#2F43D9;--powder:#BFD0FF;--tomato:#F05A28;--tomato-text:#C8381A;--butter:#FFCB47;--red:#E4545B;
+  --hero-bg:#25211D;--hero-ink:#F7F3E8;--ok:#1E7B4B;--low:#B3261E;--preorder:#6A3FB5;
+  --font-display:'Unbounded','Arial Black',Impact,sans-serif;
+  --font-body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --type-scale:1;--body-scale:1;
+  --fs-body:1rem;--fs-small:.875rem;--fs-tiny:.8rem;--fs-lede:1.15rem;
+  --fs-h1:clamp(3.4rem,11vw,9rem);--fs-h2:clamp(1.9rem,5vw,3.4rem);--fs-h3:clamp(1.2rem,2.6vw,1.7rem);
+  --fs-cafe:clamp(2.4rem,7vw,5.5rem);--fs-stat:clamp(7rem,26vw,19rem);--fs-footer:clamp(2rem,6.5vw,5rem);
+  --max-width:1200px;--gutter:24px;--header-height:76px;--section-y:52px;--radius:10px;--radius-lg:16px;--radius-pill:999px;
+  --border-width:3px;--shadow-offset:10px;--tilt:1;--ease:cubic-bezier(.2,.8,.2,1);
+}
+@media(min-width:861px){:root{--section-y:72px}}
+</style>
+</head>
+<body class="template-index has-motion">
+<a class="skip-link" href="#MainContent">Skip to content</a>
+<header class="site-header site-header--overlay">
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="#">Brewdacity</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list" role="list">
+        <li><a class="site-nav__link" href="#shop">Shop</a></li>
+        <li><a class="site-nav__link" href="#cafe">Café</a></li>
+        <li><a class="site-nav__link" href="#events">Events</a></li>
+        <li><a class="site-nav__link" href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="cart-button" href="#">Cart (0)</a>
+      <button class="menu-toggle" type="button" aria-label="Menu">
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="MainContent">
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__content">
+      <span class="badge"><span class="badge__dot" aria-hidden="true"></span><span>Closed right now</span></span>
+      <h1 class="hero__title">
+        <span class="hero__word" style="color:#FFCB47">Pull.</span>
+        <span class="hero__word" style="color:#F7F3E8">Sip.</span>
+        <span class="hero__word" style="color:#F05A28">Play.</span>
+      </h1>
+      <p class="hero__text">Reserve the newest sets at retail price, pick them up at the shop, and crack them open with a drink in hand.</p>
+      <div class="hero__buttons">
+        <a class="button button--primary" href="#shop">Shop preorders</a>
+        <a class="button button--outline" href="#events">See what’s on</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__sticker">Order online, pick up in store</div>
+  <div class="hero__art">
+    <svg class="hex-art" viewBox="0 0 400 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexagon wall panels">
+      <polygon points="200,20 280,66 280,158 200,204 120,158 120,66" fill="#E4545B"></polygon>
+      <polygon points="120,158 200,204 200,296 120,342 40,296 40,204" fill="#B9BCC2"></polygon>
+      <polygon points="280,158 360,204 360,296 280,342 200,296 200,204" fill="#3A3633" stroke="#F7F3E8" stroke-width="3"></polygon>
+      <polygon points="200,296 280,342 280,434 200,480 120,434 120,342" fill="#E4545B"></polygon>
+      <circle cx="200" cy="112" r="26" fill="#F7F3E8"></circle><circle cx="200" cy="112" r="11" fill="#25211D"></circle>
+    </svg>
+  </div>
+</section>
+
+<section class="section section--drop" id="shop">
+  <div class="wrap featured-grid">
+    <article class="featured-card">
+      <div class="featured-card__media"><div class="card-art"><span class="card-art__card"></span><span class="card-art__card"></span><span class="card-art__card"></span></div></div>
+      <div class="featured-card__status"><span class="tag tag--preorder">Preorder</span></div>
+      <h2 class="featured-card__title"><a href="#">Pokémon booster box</a></h2>
+      <div class="featured-card__row"><span class="featured-card__price">$145.00</span><a class="button button--ink" href="#">Reserve yours</a></div>
+    </article>
+    <div class="preorder-rail">
+      <h2 class="preorder-rail__title">More to grab</h2>
+      <div class="chips">
+        <button class="chip" aria-pressed="true">All</button>
+        <button class="chip" aria-pressed="false">Pokémon</button>
+        <button class="chip" aria-pressed="false">One Piece</button>
+        <button class="chip" aria-pressed="false">Magic</button>
+        <button class="chip" aria-pressed="false">Lorcana</button>
+      </div>
+      <div class="sort-row"><label>Sort by <select><option>Release date</option><option>Price, low to high</option></select></label></div>
+      <div class="preorder-list">
+        <div class="preorder-item"><div class="preorder-item__main"><a class="preorder-item__title" href="#">One Piece booster box</a><div class="preorder-item__meta"><span class="tag tag--preorder">Preorder</span><span class="preorder-item__price">$110.00</span></div></div><div class="preorder-item__action"><a class="button button--small button--ink" href="#">Add</a></div></div>
+        <div class="preorder-item"><div class="preorder-item__main"><a class="preorder-item__title" href="#">Magic play booster box</a><div class="preorder-item__meta"><span class="tag tag--ok">In stock</span><span class="preorder-item__price">$130.00</span></div></div><div class="preorder-item__action"><a class="button button--small button--ink" href="#">Add</a></div></div>
+        <div class="preorder-item"><div class="preorder-item__main"><a class="preorder-item__title" href="#">Lorcana booster box</a><div class="preorder-item__meta"><span class="tag tag--low">Low stock</span><span class="preorder-item__price">$125.00</span></div></div><div class="preorder-item__action"><a class="button button--small button--ink" href="#">Add</a></div></div>
+        <div class="preorder-item"><div class="preorder-item__main"><a class="preorder-item__title" href="#">Pokémon elite trainer box</a><div class="preorder-item__meta"><span class="tag tag--ok">In stock</span><span class="preorder-item__price">$55.00</span></div></div><div class="preorder-item__action"><a class="button button--small button--ink" href="#">Add</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section how">
+  <div class="wrap how__grid">
+    <div class="how__intro">
+      <h2>Order ahead. Stay for the game.</h2>
+      <p class="lede">Online ordering keeps the shelves yours when the doors are closed. The shop is still where the fun happens.</p>
+    </div>
+    <div class="stair">
+      <div class="stair-step"><b>Order online</b><div>Preorder or buy sealed product any hour, at retail price.</div></div>
+      <div class="stair-step"><b>Pick up in store</b><div>We’ll let you know when your order is ready for pickup.</div></div>
+      <div class="stair-step"><b>Stay and play</b><div>Grab a drink, open your packs, find a table.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="wrap">
+    <h2>Pick your game</h2>
+    <div class="game-mosaic">
+      <a class="game-tile game-tile--large game-tile--red" href="#shop">Pokémon</a>
+      <a class="game-tile game-tile--wide game-tile--butter" href="#shop">One Piece</a>
+      <a class="game-tile game-tile--small game-tile--cobalt" href="#shop">Magic</a>
+      <a class="game-tile game-tile--small game-tile--powder" href="#shop">Lorcana</a>
+      <a class="game-tile game-tile--wide game-tile--tomato" href="#shop">Yu-Gi-Oh!</a>
+      <a class="game-tile game-tile--small game-tile--surface" href="#shop">Supplies</a>
+    </div>
+  </div>
+</section>
+
+<section class="cafe" id="cafe" style="--cafe-bg:#2F43D9">
+  <div class="wrap cafe__grid">
+    <h2 class="cafe__title">Gamers need a refill.</h2>
+    <div class="cafe__note">Premium coffee blends, ethically sourced, plus a few drinks you won’t find anywhere else. Order at the counter and take it to your table.</div>
+    <div class="cafe__menu">
+      <h3 class="cafe__menu-title">At the counter</h3>
+      <div class="menu__row"><b>Drip coffee</b><span class="menu__leader"></span><span class="menu__price">$3.00</span></div>
+      <div class="menu__row"><b>Latte</b><span class="menu__leader"></span><span class="menu__price">$5.00</span></div>
+      <div class="menu__row"><b>Black Lightning<span class="menu__note">Fizzy signature with pop rocks and sparkles.</span></b><span class="menu__leader"></span><span class="menu__price">$6.00</span></div>
+      <div class="menu__row"><b>Tres leches</b><span class="menu__leader"></span><span class="menu__price">$5.00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section events" id="events">
+  <div class="wrap events__grid">
+    <div class="events__intro">
+      <h2>This week at the tables</h2>
+      <p class="lede">Every skill level is welcome. Day and time details are placeholders.</p>
+      <div class="proof"><span>Welcoming to all</span><span>Fair prices</span><span>Great prizing</span><span>Good coffee</span></div>
+    </div>
+    <div class="events__tickets">
+      <article class="ticket"><div class="ticket__day">Sunday</div><div><h3 class="ticket__title">Commander night</h3><p class="ticket__desc">Casual Magic with your pod.</p><span class="ticket__tag">Free to play</span></div></article>
+      <article class="ticket"><div class="ticket__day">Weekly</div><div><h3 class="ticket__title">Pokémon League</h3><p class="ticket__desc">Play, trade and earn prizes.</p><span class="ticket__tag">Prizes</span></div></article>
+      <article class="ticket"><div class="ticket__day">Weekly</div><div><h3 class="ticket__title">One Piece play</h3><p class="ticket__desc">New players welcome, we’ll teach you.</p><span class="ticket__tag">All levels</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap rating">
+    <p class="rating__number"><span aria-hidden="true">4.9</span></p>
+    <div class="rating__copy"><p class="lede">Rated by our regulars across 64 Google reviews. Owner-run, and everyone’s invited.</p><a class="rating__link" href="#">Read the reviews</a></div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap visit">
+    <div class="visit__details">
+      <h2>Visit</h2>
+      <address class="visit__contact"><span>725 Harrison Ave<br>Harrison, NJ 07029</span><a href="tel:9087951994">(908) 795-1994</a></address>
+      <table class="hours"><tbody>
+        <tr><th scope="row">Monday</th><td>5 PM to 10 PM</td></tr>
+        <tr><th scope="row">Tuesday</th><td>3 PM to 9 PM</td></tr>
+        <tr><th scope="row">Wednesday</th><td>Closed</td></tr>
+        <tr><th scope="row">Thursday</th><td>3 PM to 9 PM</td></tr>
+        <tr><th scope="row">Friday</th><td>1 PM to 10 PM</td></tr>
+        <tr><th scope="row">Saturday</th><td>1 PM to 10 PM</td></tr>
+        <tr><th scope="row">Sunday</th><td>1 PM to 10 PM</td></tr>
+      </tbody></table>
+    </div>
+    <div class="visit__side">
+      <div class="visit__map"><p>Map goes here. Add a static map image, or use the directions link.</p></div>
+      <div class="visit__actions"><a class="button button--outline" href="#">Get directions</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-band">
+  <div class="wrap newsletter-band__inner">
+    <div><h2 class="newsletter-band__title">Release and event news, no noise.</h2><p class="newsletter-band__text">One email when a set drops or a tournament lands. That’s it.</p></div>
+    <form class="newsletter-form"><input type="email" placeholder="Email address"><button class="button" type="button">Sign up</button></form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="site-footer__statement">Community, diversity, tolerance. Come in.</h2>
+    <div class="site-footer__newsletter"><p>Get release and event news.</p><form class="newsletter-form"><input type="email" placeholder="Email address"><button class="button" type="button">Sign up</button></form></div>
+    <div class="site-footer__columns">
+      <div class="site-footer__column"><h3>Follow</h3><p>Instagram · Discord</p></div>
+      <div class="site-footer__column"><h3>Explore</h3><ul class="site-footer__menu"><li><a href="#">Shop</a></li><li><a href="#">Café</a></li><li><a href="#">Events</a></li></ul></div>
+      <div class="site-footer__column"><h3>Visit</h3><address class="site-footer__contact"><span>725 Harrison Ave<br>Harrison, NJ 07029</span><a href="#">(908) 795-1994</a></address></div>
+    </div>
+    <div class="site-footer__bottom"><p>Independent trading card shop and café.</p><p>© 2026 Brewdacity. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load',function(){
+  var e=document.querySelector('.hero__art'); var cs=getComputedStyle(e); var r=e.getBoundingClientRect();
+  var svg=e.querySelector('svg'); var sr=svg.getBoundingClientRect();
+  document.body.setAttribute('data-hex', JSON.stringify({w:cs.width,h:cs.height,right:cs.right,left:cs.left,bottom:cs.bottom,pos:cs.position,rect:{x:r.x,y:r.y,w:r.width,h:r.height},svg:{x:sr.x,y:sr.y,w:sr.width,h:sr.height},clientW:document.documentElement.clientWidth,innerW:innerWidth}));
+});
+</script>
+</body>
+</html>

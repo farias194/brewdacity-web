@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>JS smoke</title></head>
+<body>
+  <button type="button" data-menu-toggle aria-expanded="false" aria-controls="MobileNavTest">
+    <span class="visually-hidden">Menu</span>
+  </button>
+  <div data-menu-panel id="MobileNavTest" inert aria-hidden="true">
+    <button type="button" data-menu-close>Close</button>
+    <a href="#x">Link</a>
+  </div>
+  <div data-menu-overlay></div>
+
+  <form data-facets action="#">
+    <div data-price-filter>
+      <input data-price-min value="10">
+      <input data-price-max value="25">
+      <input type="hidden" name="min" data-price-min-input value="">
+      <input type="hidden" name="max" data-price-max-input value="">
+    </div>
+    <button type="submit">Apply</button>
+  </form>
+  <button type="button" data-print-gift-card>Print</button>
+  <select data-country data-default="United States">
+    <option>Canada</option><option>United States</option>
+  </select>
+
+  <span class="badge" data-status-badge>
+    <span class="badge__dot" data-status-dot></span>
+    <span data-open-status
+      data-hours='{"timezone":"America/New_York","days":{"friday":{"open":"00:00","close":"23:59"}}}'
+      data-open-template="Open now until [[time]]"
+      data-closed-template="Closed right now">fallback</span>
+  </span>
+  <table data-hours-table data-timezone="America/New_York">
+    <tr data-day="friday"><th>Friday</th><td>Open</td></tr>
+  </table>
+
+  <section data-preorder>
+    <button type="button" data-filter-chip data-game="all" aria-pressed="true">All</button>
+    <button type="button" data-filter-chip data-game="Pokemon" aria-pressed="false">Pokemon</button>
+    <select data-preorder-sort><option value="release">Release</option><option value="price">Price</option></select>
+    <div data-preorder-list>
+      <div class="preorder-item" data-games="Magic" data-release="2" data-price="200"><span>Magic</span></div>
+      <div class="preorder-item" data-games="Pokemon" data-release="1" data-price="100"><span>Pokemon</span></div>
+    </div>
+  </section>
+
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', function (event) { window.__errors.push(String(event.message)); });
+    window.addEventListener('unhandledrejection', function (event) { window.__errors.push(String(event.reason)); });
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        try {
+          var toggle = document.querySelector('[data-menu-toggle]');
+          toggle.click();
+          var form = document.querySelector('[data-facets]');
+          form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          document.querySelector('[data-filter-chip][data-game="Pokemon"]').click();
+          var items = Array.from(document.querySelectorAll('[data-preorder-list] .preorder-item'));
+          document.body.setAttribute('data-js-status', JSON.stringify({
+            errors: window.__errors,
+            badge: document.querySelector('[data-open-status]').textContent,
+            menuExpanded: toggle.getAttribute('aria-expanded'),
+            priceMin: form.querySelector('[data-price-min-input]').value,
+            priceMax: form.querySelector('[data-price-max-input]').value,
+            country: document.querySelector('[data-country]').value,
+            hidden: items.map(function (i) { return i.hidden; }),
+            order: items.map(function (i) { return i.textContent.trim(); })
+          }));
+        } catch (error) {
+          document.body.setAttribute('data-js-status', JSON.stringify({ errors: window.__errors.concat(String(error)) }));
+        }
+      }, 300);
+    });
+  </script>
+  <script src="../brewdacity-theme/assets/theme.js" defer></script>
+  <script src="../brewdacity-theme/assets/hours.js" defer></script>
+  <script src="../brewdacity-theme/assets/listing.js" defer></script>
+  <script src="../brewdacity-theme/assets/cart.js" defer></script>
+  <script src="../brewdacity-theme/assets/product.js" defer></script>
+</body>
+</html>

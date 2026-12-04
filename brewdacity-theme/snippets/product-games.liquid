@@ -1,0 +1,28 @@
+{%- liquid
+  assign game_list = ''
+  assign meta_game = product.metafields.custom.game.value
+
+  if meta_game != blank
+    assign meta_game = meta_game | strip
+    assign game_list = meta_game
+  endif
+
+  for tag in product.tags
+    assign tag_down = tag | downcase
+    if tag_down contains 'game:'
+      assign tag_game = tag | split: ':' | last | strip
+      if tag_game != blank
+        assign check = '|' | append: tag_game | append: '|'
+        assign wrapped = '|' | append: game_list | append: '|'
+        unless wrapped contains check
+          if game_list == blank
+            assign game_list = tag_game
+          else
+            assign game_list = game_list | append: '|' | append: tag_game
+          endif
+        endunless
+      endif
+    endif
+  endfor
+-%}
+{{- game_list -}}

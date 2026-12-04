@@ -1,0 +1,157 @@
+{%- liquid
+  assign year = 'now' | date: '%Y'
+  assign footer_menu = section.settings.menu
+  assign newsletter_heading = section.settings.newsletter_heading
+  if newsletter_heading == blank
+    assign newsletter_heading = 'newsletter.heading' | t
+  endif
+  assign has_socials = false
+  if settings.social_instagram != blank or settings.social_discord != blank or settings.social_facebook != blank or settings.social_google_reviews != blank
+    assign has_socials = true
+  endif
+-%}
+
+<footer class="site-footer">
+  <div class="wrap">
+    {%- if section.settings.statement != blank -%}
+      <h2 class="site-footer__statement">{{ section.settings.statement | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.show_newsletter -%}
+      <div class="site-footer__newsletter">
+        <p>{{ newsletter_heading | escape }}</p>
+
+        {%- form 'customer', class: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="visually-hidden" for="FooterEmail-{{ section.id }}">
+            {{ 'newsletter.email_label' | t }}
+          </label>
+          <input
+            id="FooterEmail-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            value="{{ form.email | escape }}"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="{{ 'newsletter.email_placeholder' | t }}"
+            required
+          >
+          <button class="button" type="submit">{{ 'newsletter.submit' | t }}</button>
+
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-errors" role="alert">
+              <p>{{ 'general.errors_title' | t }}</p>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <div class="site-footer__columns">
+      {%- if has_socials -%}
+        <div class="site-footer__column">
+          <h3>{{ 'social.follow' | t }}</h3>
+          {% render 'social-links' %}
+        </div>
+      {%- endif -%}
+
+      {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
+        <div class="site-footer__column">
+          <h3>{{ 'footer.menu_heading' | t }}</h3>
+          <ul class="site-footer__menu" role="list">
+            {%- for link in footer_menu.links -%}
+              <li>
+                <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_contact -%}
+        <div class="site-footer__column">
+          <h3>{{ 'footer.contact' | t }}</h3>
+          <address class="site-footer__contact">
+            {%- if settings.store_address != blank -%}
+              <span>{{ settings.store_address | escape | newline_to_br }}</span>
+            {%- endif -%}
+            {%- if settings.store_phone != blank -%}
+              <a href="tel:{{ settings.store_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.store_phone | escape }}</a>
+            {%- endif -%}
+            {%- if settings.store_email != blank -%}
+              <a href="mailto:{{ settings.store_email }}">{{ settings.store_email | escape }}</a>
+            {%- endif -%}
+          </address>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      {%- if section.settings.legal_text != blank -%}
+        <p>{{ section.settings.legal_text | escape }}</p>
+      {%- endif -%}
+      <p>{{ 'footer.copyright' | t: year: year, shop: shop.name | escape }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "Statement",
+      "default": "Community, diversity, tolerance. Come in."
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Get release and event news."
+    },
+    {
+      "type": "paragraph",
+      "content": "Subscribers are tagged 'newsletter' in your Shopify customers list. Connect that tag to your email tool."
+    },
+    {
+      "type": "header",
+      "content": "Links and legal"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact",
+      "label": "Show store contact details",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "legal_text",
+      "label": "Legal line",
+      "default": "Independent trading card shop and café."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{%- liquid
+  assign days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
+-%}
+<table class="hours" data-hours-table data-timezone="{{ settings.store_timezone | escape }}">
+  <caption class="visually-hidden">{{ 'general.hours.hours' | t }}</caption>
+  <tbody>
+    {%- for day in days -%}
+      {%- assign is_closed = false -%}
+      {%- assign open_time = '' -%}
+      {%- assign close_time = '' -%}
+      {%- case day -%}
+        {%- when 'monday' -%}
+          {%- assign is_closed = settings.hours_monday_closed -%}
+          {%- assign open_time = settings.hours_monday_open -%}
+          {%- assign close_time = settings.hours_monday_close -%}
+        {%- when 'tuesday' -%}
+          {%- assign is_closed = settings.hours_tuesday_closed -%}
+          {%- assign open_time = settings.hours_tuesday_open -%}
+          {%- assign close_time = settings.hours_tuesday_close -%}
+        {%- when 'wednesday' -%}
+          {%- assign is_closed = settings.hours_wednesday_closed -%}
+          {%- assign open_time = settings.hours_wednesday_open -%}
+          {%- assign close_time = settings.hours_wednesday_close -%}
+        {%- when 'thursday' -%}
+          {%- assign is_closed = settings.hours_thursday_closed -%}
+          {%- assign open_time = settings.hours_thursday_open -%}
+          {%- assign close_time = settings.hours_thursday_close -%}
+        {%- when 'friday' -%}
+          {%- assign is_closed = settings.hours_friday_closed -%}
+          {%- assign open_time = settings.hours_friday_open -%}
+          {%- assign close_time = settings.hours_friday_close -%}
+        {%- when 'saturday' -%}
+          {%- assign is_closed = settings.hours_saturday_closed -%}
+          {%- assign open_time = settings.hours_saturday_open -%}
+          {%- assign close_time = settings.hours_saturday_close -%}
+        {%- when 'sunday' -%}
+          {%- assign is_closed = settings.hours_sunday_closed -%}
+          {%- assign open_time = settings.hours_sunday_open -%}
+          {%- assign close_time = settings.hours_sunday_close -%}
+      {%- endcase -%}
+
+      {%- assign display_closed = is_closed -%}
+      {%- if open_time == blank or close_time == blank -%}
+        {%- assign display_closed = true -%}
+      {%- endif -%}
+
+      {%- case day -%}
+        {%- when 'monday' -%}{%- assign day_label = 'general.days.monday' | t -%}
+        {%- when 'tuesday' -%}{%- assign day_label = 'general.days.tuesday' | t -%}
+        {%- when 'wednesday' -%}{%- assign day_label = 'general.days.wednesday' | t -%}
+        {%- when 'thursday' -%}{%- assign day_label = 'general.days.thursday' | t -%}
+        {%- when 'friday' -%}{%- assign day_label = 'general.days.friday' | t -%}
+        {%- when 'saturday' -%}{%- assign day_label = 'general.days.saturday' | t -%}
+        {%- when 'sunday' -%}{%- assign day_label = 'general.days.sunday' | t -%}
+      {%- endcase -%}
+
+      <tr
+        data-day="{{ day }}"
+        data-open="{{ open_time | escape }}"
+        data-close="{{ close_time | escape }}"
+        data-closed="{% if display_closed %}true{% else %}false{% endif %}"
+      >
+        <th scope="row">{{ day_label }}</th>
+        <td>
+          {%- if display_closed -%}
+            {{ 'general.hours.closed' | t }}
+          {%- else -%}
+            {%- assign time_values = open_time | append: ',' | append: close_time | split: ',' -%}
+            {%- for time in time_values -%}
+              {%- assign parts = time | split: ':' -%}
+              {%- assign hour = parts[0] | plus: 0 -%}
+              {%- assign minutes = parts[1] | plus: 0 -%}
+              {%- assign suffix = 'AM' -%}
+              {%- if hour >= 12 -%}
+                {%- assign suffix = 'PM' -%}
+              {%- endif -%}
+              {%- assign hour_12 = hour | modulo: 12 -%}
+              {%- if hour_12 == 0 -%}
+                {%- assign hour_12 = 12 -%}
+              {%- endif -%}
+              {{- hour_12 -}}
+              {%- if minutes > 0 %}:{{ parts[1] }}{% endif %} {{ suffix }}
+              {%- unless forloop.last %} <span class="hours__separator">{{ 'general.hours.to' | t }}</span> {% endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </td>
+      </tr>
+    {%- endfor -%}
+  </tbody>
+</table>

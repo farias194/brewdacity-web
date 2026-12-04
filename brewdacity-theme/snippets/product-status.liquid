@@ -1,0 +1,57 @@
+{%- if product != blank -%}
+  {%- liquid
+    assign status = 'ok'
+    assign preorder_tag = settings.preorder_tag | downcase
+    assign is_preorder = false
+
+    for tag in product.tags
+      assign tag_down = tag | downcase
+      if tag_down == preorder_tag
+        assign is_preorder = true
+        break
+      endif
+    endfor
+
+    assign status_variant = product.selected_or_first_available_variant
+    assign stock = status_variant.inventory_quantity
+    assign stock_managed = status_variant.inventory_management
+
+    if is_preorder
+      assign status = 'preorder'
+    elsif product.available == false
+      assign status = 'sold'
+    elsif stock_managed == 'shopify' and stock != nil and stock >= 0 and stock <= settings.low_stock_threshold
+      assign status = 'low'
+    endif
+
+    assign fallback_preorder = 'product.status.preorder' | t
+    assign fallback_sold = 'product.status.sold_out' | t
+    assign fallback_low = 'product.status.low_stock' | t
+    assign fallback_ok = 'product.status.in_stock' | t
+
+    case status
+      when 'preorder'
+        assign status_label = settings.status_label_preorder | default: fallback_preorder
+      when 'sold'
+        assign status_label = settings.status_label_sold_out | default: fallback_sold
+      when 'low'
+        assign status_label = settings.status_label_low | default: fallback_low
+      else
+        assign status_label = settings.status_label_ok | default: fallback_ok
+    endcase
+  -%}
+
+  <span class="tag tag--{{ status }}">{{ status_label | escape }}</span>
+
+  {%- if show_date -%}
+    {%- assign release_date = product.metafields.custom.release_date.value -%}
+    {%- if release_date != blank -%}
+      {%- assign release_display = release_date | date: '%b %-d, %Y' -%}
+      {%- if release_display == blank -%}
+        {%- assign release_display = release_date -%}
+      {%- endif -%}
+      {%- assign release_display = release_display | escape -%}
+      <span class="status-date">{{ 'product.release_date' | t: date: release_display }}</span>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

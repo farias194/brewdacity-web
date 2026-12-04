@@ -1,0 +1,148 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign overlay = false
+  if request.page_type == 'index' and section.settings.transparent_over_hero
+    assign overlay = true
+  endif
+  assign logo_alt = settings.logo_image.alt | default: shop.name
+  assign cart_aria_template = 'general.cart_aria' | t: count: '[[count]]'
+-%}
+
+<header class="site-header{% if overlay %} site-header--overlay{% endif %}">
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="{{ routes.root_url }}">
+      {%- if settings.logo_image != blank -%}
+        {{ settings.logo_image
+          | image_url: width: 600
+          | image_tag:
+            loading: 'eager',
+            widths: '160, 240, 320, 480, 600',
+            sizes: '(max-width: 860px) 40vw, 260px',
+            class: 'site-header__logo-image',
+            alt: logo_alt
+        }}
+      {%- else -%}
+        {{ settings.logo_text | default: shop.name | escape }}
+      {%- endif -%}
+    </a>
+
+    {%- if menu != blank and menu.links.size > 0 -%}
+      <nav class="site-nav" aria-label="{{ 'general.menu' | t }}">
+        <ul class="site-nav__list" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              <a
+                class="site-nav__link"
+                href="{{ link.url }}"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="site-header__actions">
+      <a
+        class="cart-button"
+        href="{{ routes.cart_url }}"
+        {% if settings.cart_type == 'drawer' %}
+          data-cart-open
+          data-cart-aria-template="{{ cart_aria_template | escape }}"
+        {% endif %}
+      >
+        {{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="MobileNav-{{ section.id }}"
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+      >
+        {% render 'icon', name: 'menu' %}
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" data-menu-overlay aria-hidden="true"></div>
+
+<div
+  class="mobile-nav"
+  id="MobileNav-{{ section.id }}"
+  data-menu-panel
+  aria-hidden="true"
+  inert
+>
+  <div class="mobile-nav__head">
+    <p class="mobile-nav__title">{{ 'general.menu' | t }}</p>
+    <button
+      class="icon-button"
+      type="button"
+      data-menu-close
+      aria-label="{{ 'general.accessibility.close_menu' | t }}"
+    >
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  {%- if menu != blank and menu.links.size > 0 -%}
+    <nav aria-label="{{ 'general.accessibility.menu' | t }}">
+      <ul class="mobile-nav__list" role="list">
+        {%- for link in menu.links -%}
+          <li>
+            <a
+              class="mobile-nav__link"
+              href="{{ link.url }}"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</div>
+
+<noscript>
+  {%- if menu != blank and menu.links.size > 0 -%}
+    <nav class="noscript-nav" aria-label="{{ 'general.menu' | t }}">
+      <ul role="list">
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</noscript>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_over_hero",
+      "label": "Transparent over the hero on the home page",
+      "default": true,
+      "info": "The header is only transparent on the home page. It becomes solid on every other page."
+    },
+    {
+      "type": "paragraph",
+      "content": "The header is part of the Header group, so it stays consistent across pages. Edit the menu in Online Store > Navigation."
+    }
+  ]
+}
+{% endschema %}

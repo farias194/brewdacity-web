@@ -1,0 +1,42 @@
+{%- liquid
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_discord != blank or settings.social_facebook != blank or settings.social_google_reviews != blank
+    assign has_social = true
+  endif
+-%}
+{%- if has_social -%}
+  <ul class="social-links{% if class != blank %} {{ class }}{% endif %}">
+    {%- if settings.social_instagram != blank -%}
+      <li>
+        <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer">
+          {% render 'icon', name: 'instagram' %}
+          <span>{{ 'social.instagram' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_discord != blank -%}
+      <li>
+        <a href="{{ settings.social_discord }}" target="_blank" rel="noopener noreferrer">
+          {% render 'icon', name: 'discord' %}
+          <span>{{ 'social.discord' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_facebook != blank -%}
+      <li>
+        <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener noreferrer">
+          {% render 'icon', name: 'facebook' %}
+          <span>{{ 'social.facebook' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_google_reviews != blank -%}
+      <li>
+        <a href="{{ settings.social_google_reviews }}" target="_blank" rel="noopener noreferrer">
+          {% render 'icon', name: 'star' %}
+          <span>{{ 'social.google_reviews' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}

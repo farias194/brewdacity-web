@@ -1,0 +1,23 @@
+{%- liquid
+  assign price_value = price | default: 0
+  assign compare_value = compare_at | default: 0
+  assign on_sale = false
+  if compare_value > price_value
+    assign on_sale = true
+  endif
+  assign current_money = price_value | money
+  assign compare_money = compare_value | money
+-%}
+<span class="price{% if varies %} price--varies{% endif %}">
+  {%- if varies -%}
+    <span class="price__from">{{ 'price.from' | t: price: current_money }}</span>
+  {%- else -%}
+    {%- if on_sale -%}
+      <span class="visually-hidden">{{ 'price.sale' | t }}:</span>
+    {%- endif -%}
+    <span class="price__current">{{ current_money }}</span>
+    {%- if on_sale -%}
+      <s class="price__compare"><span class="visually-hidden">{{ 'price.regular' | t }}:</span>{{ compare_money }}</s>
+    {%- endif -%}
+  {%- endif -%}
+</span>

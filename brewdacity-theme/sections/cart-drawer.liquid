@@ -1,0 +1,26 @@
+<div class="cart-drawer" data-cart-drawer aria-hidden="true" inert>
+  <button
+    class="cart-drawer__overlay"
+    type="button"
+    data-cart-close
+    aria-label="{{ 'cart.close' | t }}"
+    tabindex="-1"
+  ></button>
+
+  <aside
+    class="cart-drawer__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="CartDrawerTitle"
+    tabindex="-1"
+  >
+    {% render 'cart-drawer-contents' %}
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

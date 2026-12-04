@@ -1,0 +1,199 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign main_image = current_variant.featured_image | default: product.featured_image
+  assign main_alt = main_image.alt | default: product.title
+  assign sold_out_label = 'product.sold_out' | t
+  assign add_label_default = 'product.add_to_cart' | t
+  assign loading_label = 'general.loading' | t
+  assign added_message = 'cart.added' | t
+-%}
+
+<section
+  class="section"
+  data-product-root
+  data-add-label-default="{{ add_label_default }}"
+  data-sold-out-label="{{ sold_out_label }}"
+  data-loading-label="{{ loading_label }}"
+  data-added-message="{{ added_message }}"
+>
+  <div class="wrap product">
+    <div class="product__media">
+      <div class="gallery">
+        <div class="gallery__main" data-gallery-main>
+          {%- if main_image != blank -%}
+            {{ main_image
+              | image_url: width: 1400
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                widths: '400, 600, 800, 1000, 1200, 1400',
+                sizes: '(min-width: 861px) 45vw, 90vw',
+                class: 'gallery__image',
+                alt: main_alt
+            }}
+          {%- else -%}
+            <div class="gallery__placeholder">{{ 'product.no_image' | t }}</div>
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="gallery__thumbs">
+            {%- for image in product.images -%}
+              {%- assign thumb_alt = image.alt | default: product.title -%}
+              <button
+                class="gallery__thumb"
+                type="button"
+                data-gallery-thumb
+                data-media-src="{{ image | image_url: width: 1600 }}"
+                data-media-alt="{{ thumb_alt | escape }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="{{ 'product.view_image' | t: number: forloop.index }}"
+              >
+                {{ image
+                  | image_url: width: 200
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '120, 200',
+                    sizes: '90px',
+                    alt: thumb_alt
+                }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="product__info">
+      <div class="product__status">
+        {% render 'product-status', product: product, show_date: true %}
+      </div>
+
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+
+      <div class="product__price">
+        <span data-product-price>{{ current_variant.price | money }}</span>
+        <s
+          data-product-compare
+          {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+        >
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            {{ current_variant.compare_at_price | money }}
+          {%- endif -%}
+        </s>
+      </div>
+
+      <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
+
+      {%- form 'product', product, class: 'product-form', data-product-form: 'true', data-add-to-cart: 'true', data-product-title: product.title, data-add-label-default: add_label_default, data-sold-out-label: sold_out_label, data-loading-label: loading_label, data-added-message: added_message -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+        {%- if product.options_with_values.size > 0 -%}
+          <div class="variant-selects">
+            {%- for option in product.options_with_values -%}
+              <label for="ProductOption-{{ section.id }}-{{ forloop.index0 }}">
+                <span>{{ option.name | escape }}</span>
+                <select
+                  id="ProductOption-{{ section.id }}-{{ forloop.index0 }}"
+                  data-option-select
+                >
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                      {{ value | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="product-form__row">
+          <div class="quantity">
+            <button
+              class="quantity__button"
+              type="button"
+              data-quantity-minus
+              aria-label="{{ 'general.decrease_quantity' | t: title: product.title | escape }}"
+            >
+              {% render 'icon', name: 'minus' %}
+            </button>
+            <label class="visually-hidden" for="ProductQuantity-{{ section.id }}">{{ 'general.quantity' | t }}</label>
+            <input
+              id="ProductQuantity-{{ section.id }}"
+              class="quantity__input"
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              inputmode="numeric"
+              data-quantity
+            >
+            <button
+              class="quantity__button"
+              type="button"
+              data-quantity-plus
+              aria-label="{{ 'general.increase_quantity' | t: title: product.title | escape }}"
+            >
+              {% render 'icon', name: 'plus' %}
+            </button>
+          </div>
+
+          <button
+            class="button button--primary"
+            type="submit"
+            data-add-button
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            <span data-add-label>
+              {%- if current_variant.available -%}
+                {{ 'product.add_to_cart' | t }}
+              {%- else -%}
+                {{ sold_out_label }}
+              {%- endif -%}
+            </span>
+          </button>
+        </div>
+      {%- endform -%}
+
+      {%- if section.settings.show_pickup_note and settings.pickup_note != blank -%}
+        <div class="pickup-note product__pickup">
+          <strong>{{ 'cart.pickup' | t }}</strong>
+          <p>{{ settings.pickup_note | escape | newline_to_br }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_description and product.description != blank -%}
+        <div class="product__description">
+          <h2>{{ 'product.description' | t }}</h2>
+          <div class="rte">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_pickup_note",
+      "label": "Show pickup note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show product description",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

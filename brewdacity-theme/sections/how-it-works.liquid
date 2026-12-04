@@ -1,0 +1,96 @@
+{%- if section.settings.heading != blank or section.blocks.size > 0 -%}
+  <section class="section how">
+    <div class="wrap how__grid">
+      <div class="how__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2>{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.lede != blank -%}
+          <p class="lede">{{ section.settings.lede | escape | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="stair">
+        {%- for block in section.blocks -%}
+          <div class="stair-step" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <b>{{ block.settings.title | escape }}</b>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div>{{ block.settings.text | escape | newline_to_br }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.how_it_works.name",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Order ahead. Stay for the game."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Lede",
+      "default": "Online ordering keeps the shelves yours when the doors are closed. The shop is still where the fun happens."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Order online"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Preorder or buy sealed product any hour, at retail price."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.how_it_works.presets.name",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Order online",
+            "text": "Preorder or buy sealed product any hour, at retail price."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Pick up in store",
+            "text": "We’ll let you know when your order is ready for pickup."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Stay and play",
+            "text": "Grab a drink, open your packs, find a table."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

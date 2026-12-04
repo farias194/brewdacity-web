@@ -1,0 +1,122 @@
+{%- liquid
+  assign address_id = uid | default: 'new'
+-%}
+<div class="field-row">
+  <div class="field">
+    <label for="AddressFirstName-{{ address_id }}">{{ 'customer.first_name' | t }}</label>
+    <input
+      id="AddressFirstName-{{ address_id }}"
+      type="text"
+      name="address[first_name]"
+      value="{{ form.first_name | escape }}"
+      autocomplete="given-name"
+    >
+  </div>
+  <div class="field">
+    <label for="AddressLastName-{{ address_id }}">{{ 'customer.last_name' | t }}</label>
+    <input
+      id="AddressLastName-{{ address_id }}"
+      type="text"
+      name="address[last_name]"
+      value="{{ form.last_name | escape }}"
+      autocomplete="family-name"
+    >
+  </div>
+</div>
+
+<div class="field">
+  <label for="AddressCompany-{{ address_id }}">{{ 'customer.address.company' | t }}</label>
+  <input
+    id="AddressCompany-{{ address_id }}"
+    type="text"
+    name="address[company]"
+    value="{{ form.company | escape }}"
+    autocomplete="organization"
+  >
+</div>
+
+<div class="field">
+  <label for="Address1-{{ address_id }}">{{ 'customer.address.address1' | t }}</label>
+  <input
+    id="Address1-{{ address_id }}"
+    type="text"
+    name="address[address1]"
+    value="{{ form.address1 | escape }}"
+    autocomplete="address-line1"
+  >
+</div>
+
+<div class="field">
+  <label for="Address2-{{ address_id }}">{{ 'customer.address.address2' | t }}</label>
+  <input
+    id="Address2-{{ address_id }}"
+    type="text"
+    name="address[address2]"
+    value="{{ form.address2 | escape }}"
+    autocomplete="address-line2"
+  >
+</div>
+
+<div class="field-row">
+  <div class="field">
+    <label for="AddressCity-{{ address_id }}">{{ 'customer.address.city' | t }}</label>
+    <input
+      id="AddressCity-{{ address_id }}"
+      type="text"
+      name="address[city]"
+      value="{{ form.city | escape }}"
+      autocomplete="address-level2"
+    >
+  </div>
+  <div class="field">
+    <label for="AddressZip-{{ address_id }}">{{ 'customer.address.zip' | t }}</label>
+    <input
+      id="AddressZip-{{ address_id }}"
+      type="text"
+      name="address[zip]"
+      value="{{ form.zip | escape }}"
+      autocapitalize="characters"
+      autocomplete="postal-code"
+    >
+  </div>
+</div>
+
+<div class="field-row">
+  <div class="field">
+    <label for="AddressCountry-{{ address_id }}">{{ 'customer.address.country' | t }}</label>
+    <select
+      id="AddressCountry-{{ address_id }}"
+      name="address[country]"
+      data-country
+      data-default="{{ form.country | escape }}"
+    >
+      {{ country_option_tags }}
+    </select>
+  </div>
+  <div class="field">
+    <label for="AddressProvince-{{ address_id }}">{{ 'customer.address.province' | t }}</label>
+    <input
+      id="AddressProvince-{{ address_id }}"
+      type="text"
+      name="address[province]"
+      value="{{ form.province | escape }}"
+      autocomplete="address-level1"
+    >
+  </div>
+</div>
+
+<div class="field">
+  <label for="AddressPhone-{{ address_id }}">{{ 'customer.address.phone' | t }}</label>
+  <input
+    id="AddressPhone-{{ address_id }}"
+    type="tel"
+    name="address[phone]"
+    value="{{ form.phone | escape }}"
+    autocomplete="tel"
+  >
+</div>
+
+<label class="checkbox">
+  <input type="checkbox" name="address[default]" value="1" {% if is_default %}checked{% endif %}>
+  <span>{{ 'customer.set_default' | t }}</span>
+</label>

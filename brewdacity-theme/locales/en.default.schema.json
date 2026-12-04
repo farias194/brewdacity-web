@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement bar"
+    },
+    "header": {
+      "name": "Header"
+    },
+    "footer": {
+      "name": "Footer"
+    },
+    "cart_drawer": {
+      "name": "Cart drawer"
+    },
+    "hero": {
+      "name": "Hero",
+      "presets": {
+        "name": "Hero"
+      }
+    },
+    "featured_preorder": {
+      "name": "Featured preorder",
+      "presets": {
+        "name": "Featured preorder"
+      }
+    },
+    "how_it_works": {
+      "name": "How it works",
+      "presets": {
+        "name": "How it works"
+      }
+    },
+    "game_picker": {
+      "name": "Game picker",
+      "presets": {
+        "name": "Game picker"
+      }
+    },
+    "cafe": {
+      "name": "Café",
+      "presets": {
+        "name": "Café"
+      }
+    },
+    "events": {
+      "name": "Events",
+      "presets": {
+        "name": "Events"
+      }
+    },
+    "rating": {
+      "name": "Rating",
+      "presets": {
+        "name": "Rating"
+      }
+    },
+    "visit": {
+      "name": "Visit",
+      "presets": {
+        "name": "Visit"
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter band",
+      "presets": {
+        "name": "Newsletter band"
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "presets": {
+        "name": "Rich text"
+      }
+    },
+    "image_with_text": {
+      "name": "Image with text",
+      "presets": {
+        "name": "Image with text"
+      }
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "presets": {
+        "name": "Featured collection"
+      }
+    },
+    "custom_liquid": {
+      "name": "Custom Liquid",
+      "presets": {
+        "name": "Custom Liquid"
+      }
+    },
+    "main_product": {
+      "name": "Product information"
+    },
+    "product_recommendations": {
+      "name": "Product recommendations"
+    },
+    "main_collection": {
+      "name": "Collection products"
+    },
+    "main_list_collections": {
+      "name": "Collections list"
+    },
+    "main_cart": {
+      "name": "Cart"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_search": {
+      "name": "Search results"
+    },
+    "main_404": {
+      "name": "404"
+    },
+    "main_blog": {
+      "name": "Blog"
+    },
+    "main_article": {
+      "name": "Article"
+    },
+    "main_customers": {
+      "name": "Customer account"
+    },
+    "main_password": {
+      "name": "Password"
+    },
+    "main_gift_card": {
+      "name": "Gift card"
+    }
+  }
+}

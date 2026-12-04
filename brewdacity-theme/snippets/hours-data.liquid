@@ -1,0 +1,41 @@
+{%- liquid
+  assign day_keys = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
+-%}
+{"timezone":{{ settings.store_timezone | json }},"days":{
+{%- for day in day_keys -%}
+  {%- assign is_closed = false -%}
+  {%- assign open_time = '' -%}
+  {%- assign close_time = '' -%}
+  {%- case day -%}
+    {%- when 'monday' -%}
+      {%- assign is_closed = settings.hours_monday_closed -%}
+      {%- assign open_time = settings.hours_monday_open -%}
+      {%- assign close_time = settings.hours_monday_close -%}
+    {%- when 'tuesday' -%}
+      {%- assign is_closed = settings.hours_tuesday_closed -%}
+      {%- assign open_time = settings.hours_tuesday_open -%}
+      {%- assign close_time = settings.hours_tuesday_close -%}
+    {%- when 'wednesday' -%}
+      {%- assign is_closed = settings.hours_wednesday_closed -%}
+      {%- assign open_time = settings.hours_wednesday_open -%}
+      {%- assign close_time = settings.hours_wednesday_close -%}
+    {%- when 'thursday' -%}
+      {%- assign is_closed = settings.hours_thursday_closed -%}
+      {%- assign open_time = settings.hours_thursday_open -%}
+      {%- assign close_time = settings.hours_thursday_close -%}
+    {%- when 'friday' -%}
+      {%- assign is_closed = settings.hours_friday_closed -%}
+      {%- assign open_time = settings.hours_friday_open -%}
+      {%- assign close_time = settings.hours_friday_close -%}
+    {%- when 'saturday' -%}
+      {%- assign is_closed = settings.hours_saturday_closed -%}
+      {%- assign open_time = settings.hours_saturday_open -%}
+      {%- assign close_time = settings.hours_saturday_close -%}
+    {%- when 'sunday' -%}
+      {%- assign is_closed = settings.hours_sunday_closed -%}
+      {%- assign open_time = settings.hours_sunday_open -%}
+      {%- assign close_time = settings.hours_sunday_close -%}
+  {%- endcase -%}
+  "{{ day }}":{% if is_closed %}null{% else %}{"open":{{ open_time | json }},"close":{{ close_time | json }}}{% endif %}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}}

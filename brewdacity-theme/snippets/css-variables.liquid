@@ -1,0 +1,81 @@
+{%- capture dark_variables -%}
+  --bg: {{ settings.dark_bg }};
+  --surface: {{ settings.dark_surface }};
+  --ink: {{ settings.dark_ink }};
+  --muted: {{ settings.dark_muted }};
+  --line: {{ settings.dark_line }};
+  --tomato-text: {{ settings.dark_tomato_text }};
+  --ok: {{ settings.dark_ok }};
+  --low: {{ settings.dark_low }};
+  --preorder: {{ settings.dark_preorder }};
+{%- endcapture -%}
+<style>
+  :root {
+    color-scheme: light;
+
+    --bg: {{ settings.color_bg }};
+    --surface: {{ settings.color_surface }};
+    --ink: {{ settings.color_ink }};
+    --muted: {{ settings.color_muted }};
+    --line: {{ settings.color_line }};
+    --cobalt: {{ settings.color_cobalt }};
+    --powder: {{ settings.color_powder }};
+    --tomato: {{ settings.color_tomato }};
+    --tomato-text: {{ settings.color_tomato_text }};
+    --butter: {{ settings.color_butter }};
+    --red: {{ settings.color_red }};
+    --hero-bg: {{ settings.color_hero_bg }};
+    --hero-ink: {{ settings.color_hero_ink }};
+    --ok: {{ settings.color_ok }};
+    --low: {{ settings.color_low }};
+    --preorder: {{ settings.color_preorder }};
+
+    {%- if settings.use_hosted_fonts %}
+    --font-display: 'Unbounded', 'Arial Black', Impact, sans-serif;
+    --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {%- else %}
+    --font-display: 'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    {%- endif %}
+
+    --type-scale: {{ settings.type_scale }};
+    --body-scale: {{ settings.body_scale }};
+    --fs-body: calc(1rem * var(--body-scale));
+    --fs-small: calc(0.875rem * var(--body-scale));
+    --fs-tiny: calc(0.8rem * var(--body-scale));
+    --fs-lede: calc(1.15rem * var(--body-scale));
+    --fs-h1: calc(clamp(3.4rem, 11vw, 9rem) * var(--type-scale));
+    --fs-h2: calc(clamp(1.9rem, 5vw, 3.4rem) * var(--type-scale));
+    --fs-h3: calc(clamp(1.2rem, 2.6vw, 1.7rem) * var(--type-scale));
+    --fs-cafe: calc(clamp(2.4rem, 7vw, 5.5rem) * var(--type-scale));
+    --fs-stat: calc(clamp(7rem, 26vw, 19rem) * var(--type-scale));
+    --fs-footer: calc(clamp(2rem, 6.5vw, 5rem) * var(--type-scale));
+
+    --max-width: {{ settings.max_width }}px;
+    --logo-width: {{ settings.logo_width }}px;
+    --gutter: 24px;
+    --header-height: 76px;
+    --section-y: 52px;
+    --radius: {{ settings.radius }}px;
+    --radius-lg: calc(var(--radius) + 6px);
+    --radius-pill: 999px;
+    --border-width: {{ settings.border_width }}px;
+    --shadow-offset: {% if settings.shadow_style == 'hard' %}10px{% else %}0px{% endif %};
+    --tilt: {{ settings.tilt_amount }};
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  {%- if settings.enable_dark_mode %}
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      {{ dark_variables }}
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    {{ dark_variables }}
+  }
+  {%- endif %}
+</style>

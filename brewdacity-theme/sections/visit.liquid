@@ -1,0 +1,120 @@
+{%- liquid
+  assign directions = section.settings.directions_link
+  if directions == blank and settings.store_address != blank
+    assign address_query = settings.store_address | newline_to_br | replace: '<br />', ', ' | replace: '<br>', ', ' | strip_html | strip | url_encode
+    assign directions = 'https://www.google.com/maps/search/?api=1&query=' | append: address_query
+  endif
+  assign map_alt = section.settings.map_image.alt | default: section.settings.heading
+-%}
+
+<section class="section" id="visit">
+  <div class="wrap visit">
+    <div class="visit__details">
+      <h2>{{ section.settings.heading | escape }}</h2>
+
+      <address class="visit__contact">
+        {%- if settings.store_address != blank -%}
+          <span>{{ settings.store_address | escape | newline_to_br }}</span>
+        {%- endif -%}
+        {%- if settings.store_phone != blank -%}
+          <a href="tel:{{ settings.store_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.store_phone }}</a>
+        {%- endif -%}
+        {%- if settings.store_email != blank -%}
+          <a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a>
+        {%- endif -%}
+      </address>
+
+      {% render 'hours-table' %}
+    </div>
+
+    <div class="visit__side">
+      {%- if section.settings.notice != blank -%}
+        <div class="visit__notice">
+          <p>{{ section.settings.notice | escape | newline_to_br }}</p>
+        </div>
+      {%- endif -%}
+
+      <div class="visit__map{% if section.settings.map_image != blank %} visit__map--image{% endif %}">
+        {%- if section.settings.map_image != blank -%}
+          {{ section.settings.map_image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              widths: '480, 720, 960, 1200',
+              sizes: '(min-width: 861px) 55vw, 90vw',
+              alt: map_alt
+          }}
+        {%- else -%}
+          <p>{{ section.settings.map_placeholder | escape | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if directions != blank and section.settings.directions_label != blank -%}
+        <div class="visit__actions">
+          <a class="button button--outline" href="{{ directions }}" target="_blank" rel="noopener noreferrer">
+            {{ section.settings.directions_label | escape }}
+            {% render 'icon', name: 'external' %}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.visit.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Visit"
+    },
+    {
+      "type": "textarea",
+      "id": "notice",
+      "label": "Notice",
+      "info": "Use for holiday closures or one-off changes. Leave blank to hide.",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Map"
+    },
+    {
+      "type": "image_picker",
+      "id": "map_image",
+      "label": "Map image",
+      "info": "A static map image, not an embed. No third-party scripts are loaded."
+    },
+    {
+      "type": "textarea",
+      "id": "map_placeholder",
+      "label": "Map placeholder text",
+      "default": "Map goes here. Add a static map image, or use the directions link."
+    },
+    {
+      "type": "url",
+      "id": "directions_link",
+      "label": "Directions link",
+      "info": "Leave blank to generate a Google Maps search from the store address."
+    },
+    {
+      "type": "text",
+      "id": "directions_label",
+      "label": "Directions button label",
+      "default": "Get directions"
+    },
+    {
+      "type": "paragraph",
+      "content": "Address, phone, email and hours come from Theme settings > Store information."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.visit.presets.name"
+    }
+  ]
+}
+{% endschema %}

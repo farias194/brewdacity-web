@@ -1,0 +1,162 @@
+{%- if settings.enable_local_business_jsonld -%}
+  {%- liquid
+    assign day_keys = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
+    assign day_names = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ','
+    assign has_hours = false
+    assign rating_value = settings.rating_value | plus: 0
+    assign rating_count = settings.rating_count | plus: 0
+
+    for day in day_keys
+      assign is_closed = false
+      assign open_time = ''
+      assign close_time = ''
+
+      case day
+        when 'monday'
+          assign is_closed = settings.hours_monday_closed
+          assign open_time = settings.hours_monday_open
+          assign close_time = settings.hours_monday_close
+        when 'tuesday'
+          assign is_closed = settings.hours_tuesday_closed
+          assign open_time = settings.hours_tuesday_open
+          assign close_time = settings.hours_tuesday_close
+        when 'wednesday'
+          assign is_closed = settings.hours_wednesday_closed
+          assign open_time = settings.hours_wednesday_open
+          assign close_time = settings.hours_wednesday_close
+        when 'thursday'
+          assign is_closed = settings.hours_thursday_closed
+          assign open_time = settings.hours_thursday_open
+          assign close_time = settings.hours_thursday_close
+        when 'friday'
+          assign is_closed = settings.hours_friday_closed
+          assign open_time = settings.hours_friday_open
+          assign close_time = settings.hours_friday_close
+        when 'saturday'
+          assign is_closed = settings.hours_saturday_closed
+          assign open_time = settings.hours_saturday_open
+          assign close_time = settings.hours_saturday_close
+        when 'sunday'
+          assign is_closed = settings.hours_sunday_closed
+          assign open_time = settings.hours_sunday_open
+          assign close_time = settings.hours_sunday_close
+      endcase
+
+      unless is_closed
+        if open_time != blank and close_time != blank
+          assign has_hours = true
+        endif
+      endunless
+    endfor
+
+    assign address_flat = settings.store_address | newline_to_br | replace: '<br />', ', ' | replace: '<br>', ', ' | strip_html | strip
+  -%}
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      {%- if settings.store_phone != blank %}
+      "telephone": {{ settings.store_phone | json }},
+      {%- endif %}
+      {%- if settings.store_email != blank %}
+      "email": {{ settings.store_email | json }},
+      {%- endif %}
+      {%- if address_flat != blank %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ address_flat | json }}
+      },
+      {%- endif %}
+      {%- if settings.share_image != blank %}
+      "image": {{ settings.share_image | image_url: width: 1200 | prepend: 'https:' | json }},
+      {%- endif %}
+      {%- if has_hours %}
+      "openingHoursSpecification": [
+        {%- assign first_hours = true -%}
+        {%- for day in day_keys -%}
+          {%- liquid
+            assign is_closed = false
+            assign open_time = ''
+            assign close_time = ''
+
+            case day
+              when 'monday'
+                assign is_closed = settings.hours_monday_closed
+                assign open_time = settings.hours_monday_open
+                assign close_time = settings.hours_monday_close
+              when 'tuesday'
+                assign is_closed = settings.hours_tuesday_closed
+                assign open_time = settings.hours_tuesday_open
+                assign close_time = settings.hours_tuesday_close
+              when 'wednesday'
+                assign is_closed = settings.hours_wednesday_closed
+                assign open_time = settings.hours_wednesday_open
+                assign close_time = settings.hours_wednesday_close
+              when 'thursday'
+                assign is_closed = settings.hours_thursday_closed
+                assign open_time = settings.hours_thursday_open
+                assign close_time = settings.hours_thursday_close
+              when 'friday'
+                assign is_closed = settings.hours_friday_closed
+                assign open_time = settings.hours_friday_open
+                assign close_time = settings.hours_friday_close
+              when 'saturday'
+                assign is_closed = settings.hours_saturday_closed
+                assign open_time = settings.hours_saturday_open
+                assign close_time = settings.hours_saturday_close
+              when 'sunday'
+                assign is_closed = settings.hours_sunday_closed
+                assign open_time = settings.hours_sunday_open
+                assign close_time = settings.hours_sunday_close
+            endcase
+          -%}
+          {%- unless is_closed -%}
+            {%- if open_time != blank and close_time != blank -%}
+              {%- unless first_hours -%},{%- endunless -%}
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "https://schema.org/{{ day_names[forloop.index0] }}",
+                "opens": {{ open_time | json }},
+                "closes": {{ close_time | json }}
+              }
+              {%- assign first_hours = false -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor %}
+      ],
+      {%- endif %}
+      {%- if rating_value > 0 and rating_count > 0 %}
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ rating_value }},
+        "reviewCount": {{ rating_count | round }}
+      },
+      {%- endif %}
+      "sameAs": [
+        {%- assign first_social = true -%}
+        {%- if settings.social_instagram != blank -%}
+          {{ settings.social_instagram | json }}
+          {%- assign first_social = false -%}
+        {%- endif -%}
+        {%- if settings.social_discord != blank -%}
+          {%- unless first_social %},{% endunless %}
+          {{ settings.social_discord | json }}
+          {%- assign first_social = false -%}
+        {%- endif -%}
+        {%- if settings.social_facebook != blank -%}
+          {%- unless first_social %},{% endunless %}
+          {{ settings.social_facebook | json }}
+          {%- assign first_social = false -%}
+        {%- endif -%}
+        {%- if settings.social_google_reviews != blank -%}
+          {%- unless first_social %},{% endunless %}
+          {{ settings.social_google_reviews | json }}
+          {%- assign first_social = false -%}
+        {%- endif %}
+      ]
+    }
+  </script>
+{%- endif -%}

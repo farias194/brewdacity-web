@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cart smoke</title></head>
+<body data-cart-updated="Cart updated." data-cart-error="Cart error." data-cart-note-saved="Note saved.">
+  <a href="/cart" data-cart-open data-cart-aria-template="Cart, [[count]] items">Cart (<span data-cart-count>0</span>)</a>
+  <div id="CartStatus" role="status"></div>
+
+  <form class="product-form" data-add-to-cart data-product-title="Test product">
+    <input type="hidden" name="id" value="1">
+    <button type="submit" data-add-button><span data-add-label>Add to cart</span></button>
+  </form>
+
+  <div class="cart-drawer" data-cart-drawer aria-hidden="true" inert>
+    <button type="button" data-cart-close>Close</button>
+    <aside class="cart-drawer__panel">
+      <div data-cart-drawer-contents>
+        <button type="button" data-cart-close>Close</button>
+        <div data-cart-line="1">
+          <input data-cart-qty data-line="1" value="1">
+          <button type="button" data-cart-qty-button data-line="1" data-delta="1">+</button>
+          <a href="#" data-cart-remove="1">Remove</a>
+          <textarea data-cart-note></textarea>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    window.__errors = [];
+    window.__fetches = [];
+    window.addEventListener('error', function (e) { window.__errors.push(String(e.message)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__errors.push(String(e.reason)); });
+    window.Shopify = { routes: { root: '/' }, currency: { active: 'USD' } };
+    var updatedContents = '<div data-cart-drawer-contents><button type="button" data-cart-close>Close</button><div data-cart-line="1"><input data-cart-qty data-line="1" value="2"><button type="button" data-cart-qty-button data-line="1" data-delta="1">+</button><a href="#" data-cart-remove="1">Remove</a><textarea data-cart-note></textarea></div></div>';
+    window.fetch = function (url, options) {
+      window.__fetches.push(String(url));
+      if (String(url).indexOf('cart/add.js') !== -1) return Promise.resolve(new Response(JSON.stringify({ items: [{ id: 1 }] }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (String(url).indexOf('section_id=cart-drawer') !== -1) return Promise.resolve(new Response('<!doctype html><html><body>' + updatedContents + '</body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }));
+      if (String(url).indexOf('cart.js') !== -1) return Promise.resolve(new Response(JSON.stringify({ item_count: 1 }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      if (String(url).indexOf('cart/change.js') !== -1 || String(url).indexOf('cart/update.js') !== -1) return Promise.resolve(new Response(JSON.stringify({ item_count: 1 }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      return Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    };
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var form = document.querySelector('[data-add-to-cart]');
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        setTimeout(function () {
+          try {
+            var drawer = document.querySelector('[data-cart-drawer]');
+            var count = document.querySelector('[data-cart-count]');
+            var status = document.getElementById('CartStatus');
+            var qtyButton = document.querySelector('[data-cart-qty-button]');
+            qtyButton.click();
+            var note = document.querySelector('[data-cart-note]');
+            note.value = 'Afternoon pickup';
+            note.dispatchEvent(new Event('change', { bubbles: true }));
+            setTimeout(function () {
+              var qtyInput = document.querySelector('[data-cart-qty]');
+              document.body.setAttribute('data-js-status', JSON.stringify({
+                errors: window.__errors,
+                drawerOpen: drawer.classList.contains('is-open'),
+                ariaHidden: drawer.getAttribute('aria-hidden'),
+                inert: drawer.hasAttribute('inert'),
+                count: count.textContent,
+                status: status.textContent,
+                qtyValue: qtyInput ? qtyInput.value : null,
+                fetches: window.__fetches
+              }));
+            }, 300);
+          } catch (error) {
+            document.body.setAttribute('data-js-status', JSON.stringify({ errors: window.__errors.concat(String(error)) }));
+          }
+        }, 300);
+      }, 100);
+    });
+  </script>
+  <script src="../brewdacity-theme/assets/cart.js" defer></script>
+</body>
+</html>

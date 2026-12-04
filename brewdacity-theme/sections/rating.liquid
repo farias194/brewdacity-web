@@ -1,0 +1,57 @@
+{%- liquid
+  assign rating_link = settings.rating_link
+  if rating_link == blank
+    assign rating_link = settings.social_google_reviews
+  endif
+  assign rating_count_value = settings.rating_count | escape
+  assign rating_text = section.settings.text | escape | replace: '[count]', rating_count_value
+  assign rating_value_escaped = settings.rating_value | escape
+-%}
+
+<section class="section section--tight">
+  <div class="wrap rating">
+    <h2 class="visually-hidden">{{ 'rating.heading' | t }}</h2>
+    <p class="rating__number">
+      <span aria-hidden="true">{{ settings.rating_value | escape }}</span>
+      <span class="visually-hidden">{{ 'rating.value' | t: value: rating_value_escaped }}</span>
+    </p>
+
+    <div class="rating__copy">
+      {%- if rating_text != blank -%}
+        <p class="lede">{{ rating_text | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- if rating_link != blank and section.settings.link_label != blank -%}
+        <a class="rating__link" href="{{ rating_link }}" target="_blank" rel="noopener noreferrer">
+          {{ section.settings.link_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rating.name",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Rated by our regulars across [count] Google reviews. Owner-run, and everyone’s invited.",
+      "info": "Use [count] where the review count should appear. The big number and link come from Theme settings > Rating."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Read the reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rating.presets.name"
+    }
+  ]
+}
+{% endschema %}

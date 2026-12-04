@@ -1,0 +1,217 @@
+{%- liquid
+  assign now_timestamp = 'now' | date: '%s' | plus: 0
+  assign proof_count = 0
+  for block in section.blocks
+    if block.type == 'proof'
+      assign proof_count = proof_count | plus: 1
+    endif
+  endfor
+-%}
+
+<section class="section events" id="events">
+  <div class="wrap events__grid">
+    <div class="events__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="lede">{{ section.settings.intro | escape | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- if proof_count > 0 -%}
+        <div class="proof">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'proof' -%}
+              <span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="events__tickets">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'event' -%}
+          {%- assign hide_event = false -%}
+
+          {%- if block.settings.paused -%}
+            {%- assign hide_event = true -%}
+          {%- endif -%}
+
+          {%- assign event_timestamp = block.settings.date | date: '%s' | plus: 0 -%}
+          {%- if block.settings.hide_past and event_timestamp > 0 and event_timestamp < now_timestamp -%}
+            {%- assign hide_event = true -%}
+          {%- endif -%}
+
+          {%- unless hide_event -%}
+            <article class="ticket" {{ block.shopify_attributes }}>
+              <div class="ticket__day">{{ block.settings.day | escape }}</div>
+              <div>
+                <h3 class="ticket__title">{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.description != blank -%}
+                  <p class="ticket__desc">{{ block.settings.description | escape | newline_to_br }}</p>
+                {%- endif -%}
+                {%- if block.settings.tag != blank -%}
+                  <span class="ticket__tag">{{ block.settings.tag | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.link != blank -%}
+                  <a class="ticket__link" href="{{ block.settings.link }}">
+                    {{ 'general.more_info' | t }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.events.name",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This week at the tables"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Every skill level is welcome. Day and time details are placeholders."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "day",
+          "label": "Day label",
+          "default": "Sunday"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Commander night"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Casual Magic with your pod."
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag text",
+          "default": "Free to play"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "info": "Optional, in YYYY-MM-DD format. Used only when 'Hide past events' is on."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_past",
+          "label": "Hide past events",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "paused",
+          "label": "Pause this event (hide it)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "name": "Proof chip",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Welcoming to all"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.events.presets.name",
+      "blocks": [
+        {
+          "type": "event",
+          "settings": {
+            "day": "Sunday",
+            "title": "Commander night",
+            "description": "Casual Magic with your pod.",
+            "tag": "Free to play"
+          }
+        },
+        {
+          "type": "event",
+          "settings": {
+            "day": "Weekly",
+            "title": "Pokémon League",
+            "description": "Play, trade and earn prizes.",
+            "tag": "Prizes"
+          }
+        },
+        {
+          "type": "event",
+          "settings": {
+            "day": "Weekly",
+            "title": "One Piece play",
+            "description": "New players welcome, we’ll teach you.",
+            "tag": "All levels"
+          }
+        },
+        {
+          "type": "proof",
+          "settings": {
+            "text": "Welcoming to all"
+          }
+        },
+        {
+          "type": "proof",
+          "settings": {
+            "text": "Fair prices"
+          }
+        },
+        {
+          "type": "proof",
+          "settings": {
+            "text": "Great prizing"
+          }
+        },
+        {
+          "type": "proof",
+          "settings": {
+            "text": "Good coffee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

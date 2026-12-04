@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_hero_bg }}">
+    {% render 'meta-tags' %}
+    {% render 'local-business-jsonld' %}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+    {%- endif -%}
+
+    {%- if settings.use_hosted_fonts -%}
+      {{ 'unbounded-variable.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2' }}
+      {{ 'montserrat-variable.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2' }}
+    {%- endif -%}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <noscript>
+      <style>
+        .menu-toggle { display: none !important; }
+        body:has(.site-header--overlay) .hero { margin-top: 0; }
+        .site-header--overlay {
+          background: var(--hero-bg);
+          border-bottom: var(--border-width) solid var(--hero-ink);
+        }
+      </style>
+    </noscript>
+
+    {{ content_for_header }}
+  </head>
+
+  <body
+    class="template-{{ template.name | handle }}{% if request.page_type == 'index' %} template-index{% endif %}{% if settings.animations %} has-motion{% endif %}"
+    data-cart-type="{{ settings.cart_type }}"
+    data-cart-updated="{{ 'cart.updated' | t | escape }}"
+    data-cart-error="{{ 'cart.error' | t | escape }}"
+    data-cart-note-saved="{{ 'cart.note_saved' | t | escape }}"
+  >
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <div id="CartStatus" class="visually-hidden" role="status" aria-live="polite"></div>
+
+    {%- if template.name == 'index' -%}
+      <script src="{{ 'listing.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    {%- if request.page_type == 'product' -%}
+      <script src="{{ 'product.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    <script src="{{ 'cart.js' | asset_url }}" defer></script>
+    <script src="{{ 'hours.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+{%- if collection.filters.size > 0 or collection.sort_options.size > 1 -%}
+  {%- liquid
+    assign active_filter_count = 0
+    for filter in collection.filters
+      for value in filter.active_values
+        assign active_filter_count = active_filter_count | plus: 1
+      endfor
+    endfor
+  -%}
+
+  <form class="facets" method="get" action="{{ collection.url }}" data-facets>
+    <div class="facets__head">
+      <h2 class="facets__title">{{ 'collection.filter' | t }}</h2>
+      {%- if active_filter_count > 0 -%}
+        <a class="facets__clear" href="{{ collection.url }}">{{ 'collection.clear_all' | t }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if collection.sort_options.size > 1 -%}
+      <div class="facets__sort">
+        <label for="SortBy">{{ 'collection.sort_by' | t }}</label>
+        <select id="SortBy" name="sort_by" class="select">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+
+    {%- if active_filter_count > 0 -%}
+      <div class="facets__active">
+        <span class="facets__active-label">{{ 'collection.filters' | t }}</span>
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="filter-chip" href="{{ value.url_to_remove }}">
+              {{ value.label | escape }}
+              <span aria-hidden="true">&times;</span>
+              <span class="visually-hidden">{{ 'collection.remove_filter' | t: name: value.label | escape }}</span>
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- for filter in collection.filters -%}
+      <details class="facet" open>
+        <summary class="facet__summary">
+          <span>{{ filter.label | escape }}</span>
+          {% render 'icon', name: 'chevron-down' %}
+        </summary>
+        <div class="facet__body">
+          {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+            <ul class="facet__list" role="list">
+              {%- for value in filter.values -%}
+                <li>
+                  <label class="facet__checkbox">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span>{{ value.label | escape }}</span>
+                    <span class="facet__count">({{ value.count }})</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif filter.type == 'price_range' -%}
+            <div class="facet__price" data-price-filter>
+              <div class="facet__price-field">
+                <label for="FilterPriceMin">{{ 'collection.from' | t }}</label>
+                <span class="facet__price-prefix">{{ cart.currency.symbol }}</span>
+                <input
+                  id="FilterPriceMin"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="{{ filter.range_max | divided_by: 100.0 }}"
+                  step="0.01"
+                  value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}"
+                  data-price-min
+                >
+              </div>
+              <div class="facet__price-field">
+                <label for="FilterPriceMax">{{ 'collection.to' | t }}</label>
+                <span class="facet__price-prefix">{{ cart.currency.symbol }}</span>
+                <input
+                  id="FilterPriceMax"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="{{ filter.range_max | divided_by: 100.0 }}"
+                  step="0.01"
+                  value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}"
+                  data-price-max
+                >
+              </div>
+              <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}" data-price-min-input>
+              <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}" data-price-max-input>
+            </div>
+          {%- endif -%}
+        </div>
+      </details>
+    {%- endfor -%}
+
+    <button class="button button--ink facets__apply" type="submit">{{ 'collection.apply' | t }}</button>
+  </form>
+{%- endif -%}

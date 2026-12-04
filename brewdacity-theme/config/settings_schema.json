@@ -1,0 +1,674 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Brewdacity",
+    "theme_version": "1.0.1",
+    "theme_author": "Brewdacity",
+    "theme_documentation_url": "https://shopify.dev/docs/themes",
+    "theme_support_url": "https://shopify.dev/docs/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The logo falls back to the store name when no text or image is set. Upload a transparent PNG or SVG for the image logo."
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo text",
+        "info": "Leave blank to use the store name."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_image",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo image width",
+        "min": 80,
+        "max": 280,
+        "step": 10,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "A square PNG, 32 x 32 px or larger."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "These are the brand colors for the whole theme. Status colors are kept separate below so they never get confused with brand accents."
+      },
+      {
+        "type": "header",
+        "content": "Light palette"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background",
+        "default": "#F7F3E8"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink",
+        "default": "#2A2118"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#5E5446"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Lines and borders",
+        "default": "#D9D0BC"
+      },
+      {
+        "type": "color",
+        "id": "color_cobalt",
+        "label": "Cobalt",
+        "default": "#2F43D9"
+      },
+      {
+        "type": "color",
+        "id": "color_powder",
+        "label": "Powder blue",
+        "default": "#BFD0FF"
+      },
+      {
+        "type": "color",
+        "id": "color_tomato",
+        "label": "Tomato",
+        "default": "#F05A28"
+      },
+      {
+        "type": "color",
+        "id": "color_tomato_text",
+        "label": "Tomato text (accessible)",
+        "default": "#C8381A"
+      },
+      {
+        "type": "color",
+        "id": "color_butter",
+        "label": "Butter",
+        "default": "#FFCB47"
+      },
+      {
+        "type": "color",
+        "id": "color_red",
+        "label": "Red",
+        "default": "#E4545B"
+      },
+      {
+        "type": "color",
+        "id": "color_hero_bg",
+        "label": "Hero and footer background",
+        "default": "#25211D"
+      },
+      {
+        "type": "color",
+        "id": "color_hero_ink",
+        "label": "Hero and footer text",
+        "default": "#F7F3E8"
+      },
+      {
+        "type": "header",
+        "content": "Status colors"
+      },
+      {
+        "type": "color",
+        "id": "color_ok",
+        "label": "In stock",
+        "default": "#1E7B4B"
+      },
+      {
+        "type": "color",
+        "id": "color_low",
+        "label": "Low stock",
+        "default": "#B3261E"
+      },
+      {
+        "type": "color",
+        "id": "color_preorder",
+        "label": "Preorder",
+        "default": "#6A3FB5"
+      }
+    ]
+  },
+  {
+    "name": "Dark mode",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Dark mode follows the visitor's operating system preference when enabled. The hero and footer stay dark in both modes."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_dark_mode",
+        "label": "Enable dark mode",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "dark_bg",
+        "label": "Dark background",
+        "default": "#1D1915"
+      },
+      {
+        "type": "color",
+        "id": "dark_surface",
+        "label": "Dark surface",
+        "default": "#2A241E"
+      },
+      {
+        "type": "color",
+        "id": "dark_ink",
+        "label": "Dark ink",
+        "default": "#F4EEDD"
+      },
+      {
+        "type": "color",
+        "id": "dark_muted",
+        "label": "Dark muted text",
+        "default": "#BFB4A0"
+      },
+      {
+        "type": "color",
+        "id": "dark_line",
+        "label": "Dark lines and borders",
+        "default": "#463E34"
+      },
+      {
+        "type": "color",
+        "id": "dark_tomato_text",
+        "label": "Dark tomato text",
+        "default": "#FF8A6B"
+      },
+      {
+        "type": "color",
+        "id": "dark_ok",
+        "label": "Dark in stock",
+        "default": "#6FD39B"
+      },
+      {
+        "type": "color",
+        "id": "dark_low",
+        "label": "Dark low stock",
+        "default": "#FF8F86"
+      },
+      {
+        "type": "color",
+        "id": "dark_preorder",
+        "label": "Dark preorder",
+        "default": "#C4A6FF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Unbounded and Montserrat are self-hosted so the shop never waits on a third-party font service. The scales multiply every heading and body size."
+      },
+      {
+        "type": "checkbox",
+        "id": "use_hosted_fonts",
+        "label": "Use self-hosted Unbounded and Montserrat",
+        "default": true,
+        "info": "If disabled, the theme uses the system font stack."
+      },
+      {
+        "type": "range",
+        "id": "type_scale",
+        "label": "Heading size scale",
+        "min": 0.9,
+        "max": 1.2,
+        "step": 0.1,
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Body size scale",
+        "min": 0.9,
+        "max": 1.2,
+        "step": 0.1,
+        "default": 1
+      }
+    ]
+  },
+  {
+    "name": "Layout and effects",
+    "settings": [
+      {
+        "type": "range",
+        "id": "max_width",
+        "label": "Page width",
+        "min": 1040,
+        "max": 1360,
+        "step": 20,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "border_width",
+        "label": "Border thickness",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "unit": "px",
+        "default": 3
+      },
+      {
+        "type": "select",
+        "id": "shadow_style",
+        "label": "Card shadow",
+        "options": [
+          {
+            "value": "hard",
+            "label": "Hard offset shadow"
+          },
+          {
+            "value": "none",
+            "label": "No shadow"
+          }
+        ],
+        "default": "hard"
+      },
+      {
+        "type": "range",
+        "id": "tilt_amount",
+        "label": "Tilt amount",
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "default": 1,
+        "info": "0 turns off every rotation. Tilt switches off automatically on small screens."
+      },
+      {
+        "type": "checkbox",
+        "id": "animations",
+        "label": "Enable entrance animations",
+        "default": true,
+        "info": "Always respects the visitor's reduced-motion preference."
+      }
+    ]
+  },
+  {
+    "name": "Store information",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used by the Visit section, footer, and LocalBusiness structured data. Opening times use 24-hour HH:MM in the store timezone."
+      },
+      {
+        "type": "textarea",
+        "id": "store_address",
+        "label": "Address",
+        "default": "725 Harrison Ave\nHarrison, NJ 07029"
+      },
+      {
+        "type": "text",
+        "id": "store_phone",
+        "label": "Phone",
+        "default": "(908) 795-1994"
+      },
+      {
+        "type": "text",
+        "id": "store_email",
+        "label": "Email",
+        "info": "Leave blank to hide the email link."
+      },
+      {
+        "type": "text",
+        "id": "store_timezone",
+        "label": "Store timezone",
+        "default": "America/New_York",
+        "info": "IANA timezone, for example America/New_York."
+      },
+      {
+        "type": "header",
+        "content": "Monday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_monday_closed",
+        "label": "Closed Monday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_monday_open",
+        "label": "Monday opens",
+        "default": "17:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_monday_close",
+        "label": "Monday closes",
+        "default": "22:00"
+      },
+      {
+        "type": "header",
+        "content": "Tuesday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_tuesday_closed",
+        "label": "Closed Tuesday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_tuesday_open",
+        "label": "Tuesday opens",
+        "default": "15:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_tuesday_close",
+        "label": "Tuesday closes",
+        "default": "21:00"
+      },
+      {
+        "type": "header",
+        "content": "Wednesday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_wednesday_closed",
+        "label": "Closed Wednesday",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "hours_wednesday_open",
+        "label": "Wednesday opens",
+        "default": "15:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_wednesday_close",
+        "label": "Wednesday closes",
+        "default": "21:00"
+      },
+      {
+        "type": "header",
+        "content": "Thursday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_thursday_closed",
+        "label": "Closed Thursday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_thursday_open",
+        "label": "Thursday opens",
+        "default": "15:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_thursday_close",
+        "label": "Thursday closes",
+        "default": "21:00"
+      },
+      {
+        "type": "header",
+        "content": "Friday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_friday_closed",
+        "label": "Closed Friday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_friday_open",
+        "label": "Friday opens",
+        "default": "13:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_friday_close",
+        "label": "Friday closes",
+        "default": "22:00"
+      },
+      {
+        "type": "header",
+        "content": "Saturday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_saturday_closed",
+        "label": "Closed Saturday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_saturday_open",
+        "label": "Saturday opens",
+        "default": "13:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_saturday_close",
+        "label": "Saturday closes",
+        "default": "22:00"
+      },
+      {
+        "type": "header",
+        "content": "Sunday"
+      },
+      {
+        "type": "checkbox",
+        "id": "hours_sunday_closed",
+        "label": "Closed Sunday",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "hours_sunday_open",
+        "label": "Sunday opens",
+        "default": "13:00"
+      },
+      {
+        "type": "text",
+        "id": "hours_sunday_close",
+        "label": "Sunday closes",
+        "default": "22:00"
+      }
+    ]
+  },
+  {
+    "name": "Social and community",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Links are shown in the footer and in structured data. Leave a field blank to hide that link."
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_discord",
+        "label": "Discord"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_google_reviews",
+        "label": "Google reviews"
+      }
+    ]
+  },
+  {
+    "name": "Rating",
+    "settings": [
+      {
+        "type": "text",
+        "id": "rating_value",
+        "label": "Rating value",
+        "default": "4.9"
+      },
+      {
+        "type": "text",
+        "id": "rating_count",
+        "label": "Review count",
+        "default": "64"
+      },
+      {
+        "type": "url",
+        "id": "rating_link",
+        "label": "Reviews link"
+      }
+    ]
+  },
+  {
+    "name": "Stock status",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A product is a preorder when it carries the preorder tag. Low stock compares the selected variant inventory with the threshold below."
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Low stock threshold",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "preorder_tag",
+        "label": "Preorder tag",
+        "default": "preorder"
+      },
+      {
+        "type": "text",
+        "id": "status_label_preorder",
+        "label": "Preorder label",
+        "default": "Preorder"
+      },
+      {
+        "type": "text",
+        "id": "status_label_sold_out",
+        "label": "Sold out label",
+        "default": "Sold out"
+      },
+      {
+        "type": "text",
+        "id": "status_label_low",
+        "label": "Low stock label",
+        "default": "Low stock"
+      },
+      {
+        "type": "text",
+        "id": "status_label_ok",
+        "label": "In stock label",
+        "default": "In stock"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Show order note field",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "pickup_note",
+        "label": "Pickup note",
+        "default": "Order online, pick up in store. We will email you when your order is ready."
+      }
+    ]
+  },
+  {
+    "name": "Search and SEO",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "meta_description",
+        "label": "Default meta description",
+        "default": "Trading cards, preorders, coffee, and a table to play at."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social share image",
+        "info": "1200 x 630 px recommended."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_local_business_jsonld",
+        "label": "Output LocalBusiness structured data",
+        "default": true,
+        "info": "Generated from the store information and opening hours above."
+      }
+    ]
+  }
+]

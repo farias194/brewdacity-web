@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brewdacity | Cards, coffee and a seat at the table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3E8;--surface:#FFFFFF;--ink:#2A2118;--muted:#5E5446;--line:#D9D0BC;--tan:#2F43D9;--sage:#BFD0FF;--orange:#F05A28;--orange-text:#C8381A;--lime:#FFCB47;--red:#E4545B;--hero-bg:#25211D;--hero-ink:#F7F3E8;--ok:#1E7B4B;--low:#B3261E;--pre:#6A3FB5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--display:'Unbounded','Arial Black',Impact,sans-serif;--body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D1915;--surface:#2A241E;--ink:#F4EEDD;--muted:#BFB4A0;--line:#463E34;--orange-text:#FF8A6B;--ok:#6FD39B;--low:#FF8F86;--pre:#C4A6FF}}
+:root[data-theme="dark"]{--bg:#1D1915;--surface:#2A241E;--ink:#F4EEDD;--muted:#BFB4A0;--line:#463E34;--orange-text:#FF8A6B;--ok:#6FD39B;--low:#FF8F86;--pre:#C4A6FF}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.logo{font:800 1.25rem var(--display);text-decoration:none;letter-spacing:-.02em}
+header{position:absolute;inset:0 0 auto;z-index:5;color:var(--hero-ink)}
+header .wrap{display:flex;align-items:center;gap:28px;padding-top:20px}
+nav{display:flex;gap:22px;font-weight:700;margin-left:auto}
+nav a{text-decoration:none;border-bottom:3px solid transparent}nav a:hover{border-color:var(--orange)}
+.cart{background:var(--lime);color:#25211D;border:0;border-radius:999px;padding:10px 18px;font:700 .9rem var(--body);cursor:pointer}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:120px 0 200px;position:relative}
+.hgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px}
+.hl{grid-column:1/9}
+h1{font:800 clamp(3.4rem,11vw,9rem)/.88 var(--display);letter-spacing:-.05em;margin:30px 0 24px;color:var(--lime)}
+h1 span{display:block}h1 span:nth-child(2){margin-left:.9ch;color:var(--hero-ink)}h1 span:nth-child(3){margin-left:2.2ch;color:var(--orange)}
+.badge{display:inline-flex;gap:10px;align-items:center;background:var(--hero-ink);color:#25211D;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.9rem;transform:rotate(-3deg)}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}.dot.on{background:#1E9B57}
+.hero p{max-width:30ch;font-size:1.15rem;margin:0 0 26px 2.2ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-left:2.2ch}
+.btn{display:inline-block;font:700 1rem var(--body);padding:14px 24px;border-radius:10px;border:2px solid transparent;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--orange);color:#25211D}.btn.pri:hover{background:var(--lime)}
+.btn.sec{border-color:var(--hero-ink);color:var(--hero-ink)}.btn.sec:hover{background:var(--hero-ink);color:var(--hero-bg)}
+.hx{position:absolute;right:-6%;bottom:-120px;width:min(52vw,560px);z-index:2}
+.sticker{position:absolute;right:40%;bottom:60px;z-index:3;width:140px;height:140px;border-radius:50%;background:var(--lime);color:#25211D;display:grid;place-items:center;text-align:center;font:800 .95rem/1.15 var(--display);transform:rotate(12deg);padding:18px}
+section{padding:72px 0;position:relative}
+h2{font:800 clamp(1.9rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.04em;margin:0 0 14px}
+.lede{color:var(--muted);max-width:44ch;margin:0 0 28px}
+.drop{margin-top:-110px;z-index:4;padding-top:0}
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.feat{grid-column:1/8;background:var(--surface);border:3px solid var(--ink);border-radius:18px;padding:22px;transform:rotate(-1.2deg);box-shadow:10px 10px 0 var(--orange)}
+.fart{height:260px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--orange));position:relative;overflow:hidden;margin-bottom:18px}
+.fart i{position:absolute;width:120px;height:168px;border-radius:10px;border:3px solid #25211D}
+.fart i:nth-child(1){left:16%;top:46px;background:#FFCB47;transform:rotate(-14deg)}
+.fart i:nth-child(2){left:36%;top:30px;background:#F7F3E8;transform:rotate(-2deg)}
+.fart i:nth-child(3){left:56%;top:44px;background:#BFD0FF;transform:rotate(12deg)}
+.feat h3{font:800 1.7rem/1.1 var(--display);margin:6px 0 8px;letter-spacing:-.03em}
+.frow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.price{font:800 1.4rem var(--display)}
+.tag{font-weight:700;font-size:.8rem;border:2px solid currentColor;border-radius:999px;padding:2px 10px}
+.tag.pre{color:var(--pre)}.tag.ok{color:var(--ok)}.tag.low{color:var(--low)}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;font:700 .95rem var(--body);cursor:pointer}
+.add:hover{background:var(--orange);color:#25211D}
+.rail{grid-column:8/13;margin-top:90px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:700 .85rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sort{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;margin-bottom:12px}
+select{font:500 .9rem var(--body);padding:6px 8px;border-radius:8px;border:2px solid var(--ink);background:var(--surface);color:var(--ink)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:2px solid var(--line);align-items:center}
+.item b{font-weight:700}.item .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.9rem}
+.item .add{grid-row:1/3;grid-column:2}
+.how{padding-top:40px}
+.stair{display:grid;gap:0}
+.stp{max-width:430px;border-left:6px solid var(--orange);padding:6px 0 6px 20px;margin-bottom:22px}
+.stp:nth-child(2){margin-left:18%;border-color:var(--lime)}.stp:nth-child(3){margin-left:36%;border-color:var(--red)}
+.stp b{display:block;font:800 1.3rem var(--display);letter-spacing:-.03em}
+.howgrid{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.mos{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:96px;gap:12px;margin-left:8%}
+.g{border:3px solid var(--ink);border-radius:14px;padding:14px;font:800 1.1rem/1.1 var(--display);letter-spacing:-.03em;text-decoration:none;color:#25211D;display:flex;align-items:flex-end}
+.g:hover{transform:rotate(-1.5deg)}
+.g1{grid-column:span 3;grid-row:span 2;background:var(--red);font-size:1.9rem}.g2{grid-column:span 3;background:var(--lime)}.g3{grid-column:span 2;background:var(--tan);color:#F7F3E8}.g4{grid-column:span 1;background:var(--sage)}.g5{grid-column:span 4;background:var(--orange)}.g6{grid-column:span 2;background:var(--surface);color:var(--ink)}
+.cafe{background:var(--tan);color:#F7F3E8;padding:90px 0 120px}
+.cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.cafe h2{grid-column:1/8;font-size:clamp(2.4rem,7vw,5.5rem);color:var(--lime);margin:0}
+.cnote{grid-column:1/6;margin-top:18px;color:#F7F3E8;max-width:34ch}
+.menu{grid-column:8/13;grid-row:1/3;background:#F7F3E8;color:#1F1810;border:3px solid #1F1810;border-radius:16px;padding:22px 24px;transform:rotate(2deg) translateY(60px);box-shadow:-10px 10px 0 var(--lime)}
+.menu h3{font:800 1.2rem var(--display);margin:0 0 6px}
+.row{display:flex;align-items:baseline;gap:10px;padding:9px 0}.row b{font-weight:700}
+.row i{flex:1;border-bottom:2px dotted #1F1810;opacity:.5;transform:translateY(-4px)}.row span{font-weight:700}
+.note{display:block;font-size:.85rem;font-weight:400}
+.ev{display:grid;grid-template-columns:4fr 8fr;gap:48px}
+.sticky{position:sticky;top:24px;align-self:start}
+.tix{display:grid;gap:18px}
+.tk{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--surface);border:3px solid var(--ink);border-radius:14px;padding:16px 22px;max-width:620px}
+.tk:nth-child(2){margin-left:12%;transform:rotate(.8deg)}.tk:nth-child(3){margin-left:4%}
+.tk .d{font:800 1.5rem var(--display);letter-spacing:-.03em;border-right:3px dashed var(--ink);padding-right:18px}
+.tk h3{margin:0;font:700 1.1rem var(--body)}.tk p{margin:0;color:var(--muted)}
+.fl{display:inline-block;background:var(--lime);color:#25211D;font-weight:700;border-radius:999px;padding:3px 12px;font-size:.85rem;margin-top:6px}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.proof span{border:2px solid var(--ink);border-radius:999px;padding:7px 15px;font-weight:700}
+.proof span:nth-child(odd){transform:rotate(-2deg)}.proof span:nth-child(even){transform:rotate(1.5deg)}
+.rate{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:end;padding-bottom:20px}
+.stat{font:800 clamp(7rem,26vw,19rem)/.8 var(--display);letter-spacing:-.07em;color:var(--orange-text);transform:rotate(-4deg);margin-left:-2%}
+.vis{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+table{border-collapse:collapse;width:100%}td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+.map{background:var(--sage);color:#1F1810;border:3px solid var(--ink);border-radius:16px;min-height:300px;display:grid;place-items:center;text-align:center;padding:24px;font-weight:700;transform:rotate(1.5deg);margin-top:30px}
+footer{background:var(--hero-bg);color:var(--hero-ink);padding:80px 0 50px}
+footer h2{font-size:clamp(2rem,6.5vw,5rem);color:var(--lime);max-width:12ch;margin:0 0 30px}
+footer .fm{margin-left:auto;max-width:420px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:13px 14px;border-radius:10px;border:2px solid var(--hero-ink);background:#F7F3E8;color:#1F1810;font:500 1rem var(--body)}
+footer .btn{background:var(--orange);color:#25211D}
+.demo{font-size:.8rem;color:var(--hero-ink);background:var(--hero-bg);text-align:center;padding:0 12px 20px;opacity:.7}
+@media (max-width:860px){nav{display:none}header .wrap{justify-content:space-between}.hero{padding-bottom:150px}.hl{grid-column:1/13}.hx{width:80vw;right:-18%;bottom:-100px;opacity:.9}.sticker{right:6%;bottom:30px;width:110px;height:110px;font-size:.75rem}.feat,.rail,.menu,.cafe h2,.cnote{grid-column:1/13}.rail{margin-top:10px}.menu{grid-row:auto;transform:rotate(1deg);margin-top:30px}.howgrid,.ev,.vis,.rate{grid-template-columns:1fr}.stp:nth-child(2){margin-left:8%}.stp:nth-child(3){margin-left:16%}.mos{margin-left:0}.sticky{position:static}.drop{margin-top:-90px}section{padding:52px 0}}
+@media (prefers-reduced-motion:no-preference){.hx{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(-6deg)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Brewdacity</a>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#cafe">Café</a><a href="#events">Events</a><a href="#visit">Visit</a></nav>
+<button class="cart" id="cart" type="button">Cart (0)</button></div></header>
+<main>
+<div class="hero" id="top"><div class="wrap hgrid"><div class="hl">
+<span class="badge"><i class="dot" id="dot"></i><span id="status">Checking hours</span></span>
+<h1><span>Pull.</span><span>Sip.</span><span>Play.</span></h1>
+<p>Reserve the newest sets at retail price, pick them up at the shop, and crack them open with a drink in hand.</p>
+<div class="btns"><a class="btn pri" href="#shop">Shop preorders</a><a class="btn sec" href="#events">See what’s on</a></div></div></div>
+<div class="sticker">Order online, pick up in store</div>
+<svg class="hx" viewBox="0 0 400 440" role="img" aria-label="Hexagon wall panels in red, gray and black, like the shop walls">
+<polygon points="200,20 280,66 280,158 200,204 120,158 120,66" fill="#E4545B"/>
+<polygon points="120,158 200,204 200,296 120,342 40,296 40,204" fill="#B9BCC2"/>
+<polygon points="280,158 360,204 360,296 280,342 200,296 200,204" fill="#3A3633" stroke="#F7F3E8" stroke-width="3"/>
+<polygon points="200,296 280,342 280,434 200,480 120,434 120,342" fill="#E4545B"/>
+<circle cx="200" cy="112" r="26" fill="#F7F3E8"/><circle cx="200" cy="112" r="11" fill="#25211D"/></svg>
+</div>
+
+<section class="drop" id="shop"><div class="wrap dgrid">
+<article class="feat"><div class="fart"><i></i><i></i><i></i></div>
+<span class="tag pre">Preorder</span><h3>Pokémon booster box</h3>
+<div class="frow"><span class="price">$145.00</span><button class="add" type="button">Reserve yours</button></div></article>
+<div class="rail"><h2 style="font-size:1.9rem">More to grab</h2>
+<div class="chips" id="chips"><button class="chip" aria-pressed="true" data-g="all">All</button><button class="chip" aria-pressed="false" data-g="Pokémon">Pokémon</button><button class="chip" aria-pressed="false" data-g="One Piece">One Piece</button><button class="chip" aria-pressed="false" data-g="Magic">Magic</button><button class="chip" aria-pressed="false" data-g="Lorcana">Lorcana</button></div>
+<label class="sort">Sort by <select id="sort"><option value="o">Release date</option><option value="p">Price, low to high</option></select></label>
+<div id="list">
+<div class="item" data-g="One Piece" data-o="1" data-p="110"><b>One Piece booster box</b><div class="meta"><span class="tag pre">Preorder</span>$110.00</div><button class="add" type="button">Add</button></div>
+<div class="item" data-g="Magic" data-o="2" data-p="130"><b>Magic play booster box</b><div class="meta"><span class="tag ok">In stock</span>$130.00</div><button class="add" type="button">Add</button></div>
+<div class="item" data-g="Lorcana" data-o="3" data-p="125"><b>Lorcana booster box</b><div class="meta"><span class="tag low">Low stock</span>$125.00</div><button class="add" type="button">Add</button></div>
+<div class="item" data-g="Pokémon" data-o="4" data-p="55"><b>Pokémon elite trainer box</b><div class="meta"><span class="tag ok">In stock</span>$55.00</div><button class="add" type="button">Add</button></div>
+</div></div></div></section>
+
+<section class="how"><div class="wrap howgrid">
+<div><h2>Order ahead. Stay for the game.</h2><p class="lede">Online ordering keeps the shelves yours when the doors are closed. The shop is still where the fun happens.</p></div>
+<div class="stair">
+<div class="stp"><b>Order online</b>Preorder or buy sealed product any hour, at retail price.</div>
+<div class="stp"><b>Pick up in store</b>We’ll let you know when it’s ready at 725 Harrison Ave.</div>
+<div class="stp"><b>Stay and play</b>Grab a drink, open your packs, find a table.</div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Pick your game</h2>
+<div class="mos">
+<a class="g g1" href="#shop">Pokémon</a><a class="g g2" href="#shop">One Piece</a><a class="g g3" href="#shop">Magic</a><a class="g g4" href="#shop">Lorcana</a><a class="g g5" href="#shop">Yu-Gi-Oh!</a><a class="g g6" href="#shop">Supplies</a>
+</div></div></section>
+
+<section class="cafe" id="cafe"><div class="wrap cgrid">
+<h2>Gamers need a refill.</h2>
+<p class="cnote">Premium coffee blends, ethically sourced, plus a few drinks you won’t find anywhere else. Order at the counter and take it to your table.</p>
+<div class="menu"><h3>At the counter</h3>
+<div class="row"><b>Drip coffee</b><i></i><span>$3.00</span></div>
+<div class="row"><b>Latte</b><i></i><span>$5.00</span></div>
+<div class="row"><b>Black Lightning<span class="note">Fizzy signature with pop rocks and sparkles.</span></b><i></i><span>$6.00</span></div>
+<div class="row"><b>Tres leches</b><i></i><span>$5.00</span></div></div>
+</div></section>
+
+<section id="events" style="padding-top:150px"><div class="wrap ev">
+<div class="sticky"><h2>This week at the tables</h2><p class="lede">Every skill level is welcome. Day and time details are placeholders.</p>
+<div class="proof"><span>Welcoming to all</span><span>Fair prices</span><span>Great prizing</span><span>Good coffee</span></div></div>
+<div class="tix">
+<div class="tk"><div class="d">Sunday</div><div><h3>Commander night</h3><p>Casual Magic with your pod.</p><span class="fl">Free to play</span></div></div>
+<div class="tk"><div class="d">Weekly</div><div><h3>Pokémon League</h3><p>Play, trade and earn prizes.</p><span class="fl">Prizes</span></div></div>
+<div class="tk"><div class="d">Weekly</div><div><h3>One Piece play</h3><p>New players welcome, we’ll teach you.</p><span class="fl">All levels</span></div></div></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap rate">
+<div class="stat">4.9</div><p class="lede" style="margin:0 0 20px">Rated by our regulars across 64 Google reviews. Owner-run, and everyone’s invited.</p></div></section>
+
+<section id="visit" style="padding-top:20px"><div class="wrap vis">
+<div><h2>Visit</h2><p class="lede">725 Harrison Ave, Harrison, NJ 07029<br>(908) 795-1994</p><table id="hours" aria-label="Hours"></table></div>
+<div class="map">Map goes here.<br>Hours come from public listings and need to be confirmed.</div></div></section>
+</main>
+<footer><div class="wrap"><h2>Community, diversity, tolerance. Come in.</h2>
+<div class="fm"><p style="margin:0 0 10px;font-weight:700">Get release and event news.</p>
+<form onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re in'"><input type="email" placeholder="Email address" aria-label="Email address" required><button class="btn" type="submit">Sign up</button></form></div></div></footer>
+<div class="demo">Demo page. Products, prices and times are placeholders.</div>
+<script>
+(function(){
+var H={0:[13,22],1:[17,22],2:[15,21],3:null,4:[15,21],5:[13,22],6:[13,22]};
+var N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function fmt(h){return (h%12||12)+' '+(h>=12?'PM':'AM')}
+var t=document.getElementById('hours');
+t.innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<tr><td>'+N[d]+'</td><td>'+(H[d]?fmt(H[d][0])+' to '+fmt(H[d][1]):'Closed')+'</td></tr>'}).join('');
+try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+var w=p.filter(function(x){return x.type==='weekday'})[0].value,hr=parseInt(p.filter(function(x){return x.type==='hour'})[0].value,10)%24;
+var r=H[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w)],open=r&&hr>=r[0]&&hr<r[1];
+document.getElementById('status').textContent=open?'Open now until '+fmt(r[1]):'Closed right now';
+if(open)document.getElementById('dot').className='dot on'}catch(e){document.getElementById('status').textContent='Harrison, NJ'}
+var n=0,c=document.getElementById('cart');
+document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){n++;c.textContent='Cart ('+n+')';b.textContent='Added'})});
+var list=document.getElementById('list'),sel=document.getElementById('sort'),g='all';
+function render(){var it=[].slice.call(list.children);
+it.sort(function(a,b){var k=sel.value;return a.dataset[k]-b.dataset[k]}).forEach(function(e){list.appendChild(e);e.style.display=(g==='all'||e.dataset.g===g)?'':'none'})}
+sel.addEventListener('change',render);
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){g=b.dataset.g;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
+})();
+</script>
+</body>
+</html>

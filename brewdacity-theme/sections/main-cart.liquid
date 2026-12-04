@@ -1,0 +1,74 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+<section class="section cart-page">
+  <div class="wrap">
+    <h1 class="cart-page__title">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <h2>{{ 'cart.empty' | t }}</h2>
+        <p>{{ 'cart.empty_note' | t }}</p>
+        <a class="button button--ink" href="{{ routes.all_products_collection_url }}">
+          {{ 'cart.continue' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      <form class="cart-layout" action="{{ routes.cart_url }}" method="post">
+        <div class="cart-main">
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, context: 'page' %}
+            {%- endfor -%}
+          </ul>
+
+          {%- if settings.show_cart_note -%}
+            <div class="cart-note">
+              <label for="CartNote">{{ 'cart.note_label' | t }}</label>
+              <textarea id="CartNote" name="note" rows="3" placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note | escape }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="cart-actions">
+            <a class="button button--outline" href="{{ routes.all_products_collection_url }}">
+              {{ 'cart.continue' | t }}
+            </a>
+            <button class="button button--ink" type="submit" name="update">
+              {{ 'cart.update' | t }}
+            </button>
+          </div>
+        </div>
+
+        <aside class="cart-summary">
+          <div class="cart-total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="cart-taxes">{{ 'cart.taxes_shipping' | t }}</p>
+
+          {%- if settings.pickup_note != blank -%}
+            <div class="pickup-note">
+              <strong>{{ 'cart.pickup' | t }}</strong>
+              <p>{{ settings.pickup_note | escape | newline_to_br }}</p>
+            </div>
+          {%- endif -%}
+
+          <div class="cart-summary__buttons">
+            <button class="button button--primary" type="submit" name="checkout">
+              {{ 'cart.checkout' | t }}
+            </button>
+          </div>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,182 @@
+{%- if section.settings.heading != blank or section.blocks.size > 0 -%}
+  <section class="cafe" id="cafe" style="--cafe-bg: {{ section.settings.background }};">
+    <div class="wrap cafe__grid">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cafe__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.intro != blank -%}
+        <div class="cafe__note">{{ section.settings.intro | escape | newline_to_br }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.photo != blank -%}
+        <div class="cafe__photo">
+          {%- assign cafe_photo_alt = section.settings.photo.alt | default: section.settings.heading -%}
+          {{ section.settings.photo
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              widths: '320, 480, 640, 800, 900',
+              sizes: '(min-width: 861px) 40vw, 90vw',
+              class: 'cafe__image',
+              alt: cafe_photo_alt
+          }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+      <div class="cafe__menu" style="--menu-bg: {{ section.settings.menu_background }}; --menu-ink: {{ section.settings.menu_text }};">
+        {%- if section.settings.menu_title != blank -%}
+          <h3 class="cafe__menu-title">{{ section.settings.menu_title | escape }}</h3>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'heading' -%}
+            <p class="menu__heading" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</p>
+          {%- elsif block.type == 'item' -%}
+            <div class="menu__row" {{ block.shopify_attributes }}>
+              <b>
+                {{ block.settings.name | escape }}
+                {%- if block.settings.note != blank -%}
+                  <span class="menu__note">{{ block.settings.note | escape }}</span>
+                {%- endif -%}
+              </b>
+              <span class="menu__leader" aria-hidden="true"></span>
+              <span class="menu__price">{{ block.settings.price | escape }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.cafe.name",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gamers need a refill."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Premium coffee blends, ethically sourced, plus a few drinks you won’t find anywhere else. Order at the counter and take it to your table."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background color",
+      "default": "#2F43D9"
+    },
+    {
+      "type": "text",
+      "id": "menu_title",
+      "label": "Menu card title",
+      "default": "At the counter"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Café photo"
+    },
+    {
+      "type": "header",
+      "content": "Menu card colors"
+    },
+    {
+      "type": "color",
+      "id": "menu_background",
+      "label": "Menu card background",
+      "default": "#F7F3E8"
+    },
+    {
+      "type": "color",
+      "id": "menu_text",
+      "label": "Menu card text",
+      "default": "#1F1810"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Menu subheading",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Subheading",
+          "default": "Drinks"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "name": "Menu item",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Drip coffee"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$3.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cafe.presets.name",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "name": "Drip coffee",
+            "price": "$3.00"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "name": "Latte",
+            "price": "$5.00"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "name": "Black Lightning",
+            "note": "Fizzy signature with pop rocks and sparkles.",
+            "price": "$6.00"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "name": "Tres leches",
+            "price": "$5.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

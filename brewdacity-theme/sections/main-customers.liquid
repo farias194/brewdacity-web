@@ -1,0 +1,392 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- liquid
+  assign view = request.page_type
+  assign is_login = false
+  if view == 'customers/login' or view == 'customers/new'
+    assign is_login = true
+  endif
+  assign wide = false
+  if view == 'customers/account' or view == 'customers/order' or view == 'customers/addresses'
+    assign wide = true
+  endif
+  assign customer_name = customer.first_name | default: customer.email | escape
+-%}
+
+<section class="section">
+  <div class="wrap">
+    <div class="customer-page{% if wide %} customer-page--wide{% endif %}">
+      {%- if is_login -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.login_title' | t }}</h1>
+          <p>{{ 'customer.login_subtitle' | t }}</p>
+
+          {%- form 'customer_login' -%}
+            {%- if form.errors -%}
+              <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+
+            <div class="field">
+              <label for="CustomerEmail">{{ 'customer.email' | t }}</label>
+              <input
+                id="CustomerEmail"
+                type="email"
+                name="customer[email]"
+                value="{{ form.email | escape }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="CustomerPassword">{{ 'customer.password' | t }}</label>
+              <input
+                id="CustomerPassword"
+                type="password"
+                name="customer[password]"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+
+            <button class="button button--primary button--block" type="submit">
+              {{ 'customer.sign_in' | t }}
+            </button>
+          {%- endform -%}
+
+          <div class="customer-links">
+            <a href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a>
+          </div>
+
+          <details class="customer-recover" id="recover">
+            <summary>{{ 'customer.forgot' | t }}</summary>
+            <h2>{{ 'customer.reset_title' | t }}</h2>
+            <p>{{ 'customer.reset_subtitle' | t }}</p>
+
+            {%- form 'recover_customer_password' -%}
+              {%- if form.posted_successfully? -%}
+                <p class="form-message form-message--success" role="status">{{ 'customer.reset_sent' | t }}</p>
+              {%- endif -%}
+              {%- if form.errors -%}
+                <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+
+              <div class="field">
+                <label for="RecoverEmail">{{ 'customer.email' | t }}</label>
+                <input
+                  id="RecoverEmail"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+
+              <button class="button button--ink button--block" type="submit">
+                {{ 'customer.reset_button' | t }}
+              </button>
+            {%- endform -%}
+          </details>
+        </div>
+      {%- elsif view == 'customers/register' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.register_title' | t }}</h1>
+          <p>{{ 'customer.register_subtitle' | t }}</p>
+
+          {%- form 'create_customer' -%}
+            {%- if form.errors -%}
+              <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+
+            <div class="field-row">
+              <div class="field">
+                <label for="RegisterFirstName">{{ 'customer.first_name' | t }}</label>
+                <input id="RegisterFirstName" type="text" name="customer[first_name]" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label for="RegisterLastName">{{ 'customer.last_name' | t }}</label>
+                <input id="RegisterLastName" type="text" name="customer[last_name]" autocomplete="family-name">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="RegisterEmail">{{ 'customer.email' | t }}</label>
+              <input id="RegisterEmail" type="email" name="customer[email]" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="RegisterPassword">{{ 'customer.password' | t }}</label>
+              <input id="RegisterPassword" type="password" name="customer[password]" autocomplete="new-password" required>
+            </div>
+
+            <button class="button button--primary button--block" type="submit">
+              {{ 'customer.register' | t }}
+            </button>
+          {%- endform -%}
+
+          <div class="customer-links">
+            <a href="{{ routes.account_login_url }}">{{ 'customer.back_to_login' | t }}</a>
+          </div>
+        </div>
+      {%- elsif view == 'customers/account' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.account_title' | t }}</h1>
+          <p>{{ 'customer.account_welcome' | t: name: customer_name }}</p>
+
+          <div class="account-actions">
+            <a class="button button--outline" href="{{ routes.account_addresses_url }}">
+              {{ 'customer.addresses_title' | t }}
+            </a>
+            <a class="button button--outline" href="{{ routes.account_logout_url }}">
+              {{ 'customer.logout' | t }}
+            </a>
+          </div>
+
+          <h2>{{ 'customer.orders' | t }}</h2>
+
+          {%- if customer.orders.size > 0 -%}
+            <div class="table-scroll">
+              <table class="customer-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'customer.order_number' | t }}</th>
+                    <th scope="col">{{ 'customer.order_date' | t }}</th>
+                    <th scope="col">{{ 'customer.order_status' | t }}</th>
+                    <th scope="col">{{ 'customer.order_total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | date: '%b %-d, %Y' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.total_price | money }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+          {%- else -%}
+            <p>{{ 'customer.no_orders' | t }}</p>
+          {%- endif -%}
+        </div>
+      {%- elsif view == 'customers/order' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.order_title' | t: name: order.name }}</h1>
+          <p>
+            {{ order.created_at | date: '%b %-d, %Y' }}
+            {%- if order.financial_status_label != blank %} · {{ order.financial_status_label }}{% endif -%}
+            {%- if order.fulfillment_status_label != blank %} · {{ order.fulfillment_status_label }}{% endif -%}
+          </p>
+
+          <div class="table-scroll">
+            <table class="order-lines">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.item' | t }}</th>
+                  <th scope="col">{{ 'general.quantity' | t }}</th>
+                  <th scope="col">{{ 'customer.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for line in order.line_items -%}
+                  <tr>
+                    <td>
+                      {{ line.title | escape }}
+                      {%- unless line.variant.title == 'Default Title' -%}
+                        <span class="muted small">{{ line.variant.title | escape }}</span>
+                      {%- endunless -%}
+                    </td>
+                    <td>{{ line.quantity }}</td>
+                    <td>{{ line.final_line_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="order-summary">
+            <div><span>{{ 'customer.subtotal' | t }}</span><span>{{ order.subtotal_price | money }}</span></div>
+            <div><span>{{ 'customer.shipping' | t }}</span><span>{{ order.shipping_price | money }}</span></div>
+            <div><span>{{ 'customer.tax' | t }}</span><span>{{ order.tax_price | money }}</span></div>
+            <div><span>{{ 'customer.total' | t }}</span><span>{{ order.total_price | money }}</span></div>
+          </div>
+
+          {%- for fulfillment in order.fulfillments -%}
+            {%- if fulfillment.tracking_number != blank -%}
+              <p class="small">
+                {{ 'customer.tracking' | t }}: {{ fulfillment.tracking_number }}
+                {%- if fulfillment.tracking_url != blank -%}
+                  — <a href="{{ fulfillment.tracking_url }}">{{ 'general.more_info' | t }}</a>
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+          {%- endfor -%}
+
+          <div class="address-forms">
+            {%- if order.shipping_address != blank -%}
+              <div class="address-card">
+                <h2>{{ 'customer.shipping_address' | t }}</h2>
+                {{ order.shipping_address | format_address }}
+              </div>
+            {%- endif -%}
+            {%- if order.billing_address != blank -%}
+              <div class="address-card">
+                <h2>{{ 'customer.billing_address' | t }}</h2>
+                {{ order.billing_address | format_address }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="customer-links">
+            <a href="{{ routes.account_url }}">{{ 'customer.account_title' | t }}</a>
+          </div>
+        </div>
+      {%- elsif view == 'customers/addresses' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.addresses_title' | t }}</h1>
+
+          <div class="account-actions">
+            <a class="button button--outline" href="{{ routes.account_url }}">{{ 'customer.account_title' | t }}</a>
+            <a class="button button--outline" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a>
+          </div>
+
+          {%- if customer.addresses.size > 0 -%}
+            <div class="address-list">
+              {%- for address in customer.addresses -%}
+                {%- assign is_default = false -%}
+                {%- if address == customer.default_address -%}
+                  {%- assign is_default = true -%}
+                {%- endif -%}
+                <div class="address-card{% if is_default %} address-card--default{% endif %}">
+                  {%- if is_default -%}
+                    <span class="tag tag--ok">{{ 'customer.default_address' | t }}</span>
+                  {%- endif -%}
+                  {{ address | format_address }}
+
+                  <details class="address-form">
+                    <summary>{{ 'customer.edit_address' | t }}</summary>
+
+                    {%- form 'customer_address', address -%}
+                      {%- if form.errors -%}
+                        <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+                      {%- endif -%}
+                      {% render 'customer-address-fields', form: form, uid: address.id, is_default: is_default %}
+                      <button class="button button--ink" type="submit">{{ 'general.update' | t }}</button>
+                    {%- endform -%}
+
+                    <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}">
+                      <input type="hidden" name="_method" value="delete">
+                      <button class="button button--outline" type="submit">{{ 'customer.delete_address' | t }}</button>
+                    </form>
+                  </details>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <p>{{ 'customer.no_addresses' | t }}</p>
+          {%- endif -%}
+
+          <details class="address-form address-form--new" {% if customer.addresses.size == 0 %}open{% endif %}>
+            <summary>{{ 'customer.add_address' | t }}</summary>
+
+            {%- form 'customer_address', customer.new_address -%}
+              {%- if form.errors -%}
+                <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              {% render 'customer-address-fields', form: form, uid: 'new', is_default: false %}
+              <button class="button button--primary" type="submit">{{ 'customer.add_address' | t }}</button>
+            {%- endform -%}
+          </details>
+        </div>
+      {%- elsif view == 'customers/activate_account' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.activate_title' | t }}</h1>
+          <p>{{ 'customer.activate_subtitle' | t }}</p>
+
+          {%- form 'activate_customer_password' -%}
+            {%- if form.errors -%}
+              <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+
+            <div class="field">
+              <label for="ActivatePassword">{{ 'customer.password' | t }}</label>
+              <input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required>
+            </div>
+
+            <div class="field">
+              <label for="ActivatePasswordConfirmation">{{ 'customer.password_confirmation' | t }}</label>
+              <input
+                id="ActivatePasswordConfirmation"
+                type="password"
+                name="customer[password_confirmation]"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <div class="account-actions">
+              <button class="button button--primary" type="submit">{{ 'customer.activate_button' | t }}</button>
+              <button class="button button--outline" type="submit" name="decline">{{ 'customer.decline' | t }}</button>
+            </div>
+          {%- endform -%}
+        </div>
+      {%- elsif view == 'customers/reset_password' -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.reset_title' | t }}</h1>
+          <p>{{ 'customer.reset_subtitle' | t }}</p>
+
+          {%- form 'reset_customer_password' -%}
+            {%- if form.errors -%}
+              <div class="form-errors" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+
+            <div class="field">
+              <label for="ResetPassword">{{ 'customer.password' | t }}</label>
+              <input id="ResetPassword" type="password" name="customer[password]" autocomplete="new-password" required>
+            </div>
+
+            <div class="field">
+              <label for="ResetPasswordConfirmation">{{ 'customer.password_confirmation' | t }}</label>
+              <input
+                id="ResetPasswordConfirmation"
+                type="password"
+                name="customer[password_confirmation]"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <button class="button button--primary button--block" type="submit">
+              {{ 'customer.reset_button' | t }}
+            </button>
+          {%- endform -%}
+        </div>
+      {%- else -%}
+        <div class="customer-card">
+          <h1>{{ 'customer.account_title' | t }}</h1>
+          <p>{{ 'customer.login_subtitle' | t }}</p>
+          <div class="account-actions">
+            <a class="button button--primary" href="{{ routes.account_login_url }}">{{ 'customer.sign_in' | t }}</a>
+            <a class="button button--outline" href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_customers.name",
+  "settings": []
+}
+{% endschema %}

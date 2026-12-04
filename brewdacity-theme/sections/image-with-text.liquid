@@ -1,0 +1,98 @@
+{%- liquid
+  assign button_link = section.settings.button_link
+  if button_link == blank
+    assign button_link = routes.all_products_collection_url
+  endif
+  assign image_alt = section.settings.image.alt | default: section.settings.heading
+-%}
+<section class="section">
+  <div class="wrap image-with-text{% if section.settings.image_position == 'right' %} image-with-text--reverse{% endif %}">
+    <div class="image-with-text__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image
+          | image_url: width: 1100
+          | image_tag:
+            loading: 'lazy',
+            widths: '360, 540, 720, 900, 1100',
+            sizes: '(min-width: 861px) 45vw, 90vw',
+            class: 'image-with-text__image',
+            alt: image_alt
+        }}
+      {%- else -%}
+        <div class="image-with-text__placeholder" aria-hidden="true"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="image-with-text__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="image-with-text__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="button button--ink" href="{{ button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.image_with_text.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The shop"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A table for everyone"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell the story behind the shop, the tables, or the people who make it feel like home.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Browse the shop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_with_text.presets.name"
+    }
+  ]
+}
+{% endschema %}

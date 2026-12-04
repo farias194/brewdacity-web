@@ -1,0 +1,270 @@
+{%- liquid
+  assign show_badge = section.settings.show_badge
+  assign primary_link = section.settings.primary_link | default: '#shop'
+  assign secondary_link = section.settings.secondary_link | default: '#events'
+  assign hero_alt = section.settings.hero_image.alt | default: shop.name
+-%}
+{%- assign hours_json = '' -%}
+{%- if show_badge -%}
+  {%- capture hours_json -%}{% render 'hours-data' %}{%- endcapture -%}
+{%- endif -%}
+
+<section class="hero" aria-labelledby="HeroTitle-{{ section.id }}">
+  <div class="wrap hero__grid">
+    <div class="hero__content">
+      {%- if show_badge -%}
+        <span class="badge" data-status-badge>
+          <span class="badge__dot" data-status-dot aria-hidden="true"></span>
+          <span
+            data-open-status
+            data-hours="{{ hours_json | strip | escape }}"
+            data-open-template="{{ section.settings.badge_open_text | escape }}"
+            data-closed-template="{{ section.settings.badge_closed_text | escape }}"
+            aria-live="polite"
+          >{{ section.settings.badge_text | default: 'Check today’s hours' | escape }}</span>
+        </span>
+      {%- endif -%}
+
+      <h1 class="hero__title" id="HeroTitle-{{ section.id }}">
+        {%- if section.settings.word_1 != blank -%}
+          <span class="hero__word" style="color: {{ section.settings.word_1_color }};">{{ section.settings.word_1 | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.word_2 != blank -%}
+          <span class="hero__word" style="color: {{ section.settings.word_2_color }};">{{ section.settings.word_2 | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.word_3 != blank -%}
+          <span class="hero__word" style="color: {{ section.settings.word_3_color }};">{{ section.settings.word_3 | escape }}</span>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subhead != blank -%}
+        <p class="hero__text">{{ section.settings.subhead | escape | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+        <div class="hero__buttons">
+          {%- if section.settings.primary_label != blank -%}
+            <a class="button button--primary" href="{{ primary_link }}">
+              {{ section.settings.primary_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank -%}
+            <a class="button button--outline" href="{{ secondary_link }}">
+              {{ section.settings.secondary_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_sticker and section.settings.sticker_text != blank -%}
+    <div class="hero__sticker">{{ section.settings.sticker_text | escape | newline_to_br }}</div>
+  {%- endif -%}
+
+  <div class="hero__art">
+    {%- if section.settings.hero_image != blank -%}
+      {{ section.settings.hero_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          widths: '400, 600, 800, 1000, 1200',
+          sizes: '(min-width: 861px) 52vw, 80vw',
+          class: 'hero__image',
+          alt: hero_alt
+      }}
+    {%- else -%}
+      {% render 'hex-art',
+        red: section.settings.hex_red,
+        gray: section.settings.hex_gray,
+        dark_panel: section.settings.hex_dark,
+        light: section.settings.hex_light,
+        ink: section.settings.hex_ink,
+        alt: section.settings.hex_alt
+      %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "word_1",
+      "label": "First word",
+      "default": "Pull."
+    },
+    {
+      "type": "color",
+      "id": "word_1_color",
+      "label": "First word color",
+      "default": "#FFCB47"
+    },
+    {
+      "type": "text",
+      "id": "word_2",
+      "label": "Second word",
+      "default": "Sip."
+    },
+    {
+      "type": "color",
+      "id": "word_2_color",
+      "label": "Second word color",
+      "default": "#F7F3E8"
+    },
+    {
+      "type": "text",
+      "id": "word_3",
+      "label": "Third word",
+      "default": "Play."
+    },
+    {
+      "type": "color",
+      "id": "word_3_color",
+      "label": "Third word color",
+      "default": "#F05A28"
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Subhead",
+      "default": "Reserve the newest sets at retail price, pick them up at the shop, and crack them open with a drink in hand."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop preorders"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link",
+      "info": "Leave blank to link to the shop section (#shop)."
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "See what’s on"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link",
+      "info": "Leave blank to link to the events section (#events)."
+    },
+    {
+      "type": "header",
+      "content": "Open-now badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show open-now badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge fallback text",
+      "default": "Check today’s hours",
+      "info": "Shown when JavaScript is off. The badge then swaps in the live open/closed state."
+    },
+    {
+      "type": "text",
+      "id": "badge_open_text",
+      "label": "Open text",
+      "default": "Open now until [[time]]",
+      "info": "Use [[time]] where the closing time should appear."
+    },
+    {
+      "type": "text",
+      "id": "badge_closed_text",
+      "label": "Closed text",
+      "default": "Closed right now"
+    },
+    {
+      "type": "header",
+      "content": "Sticker"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticker",
+      "label": "Show sticker",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "sticker_text",
+      "label": "Sticker text",
+      "default": "Order online, pick up in store"
+    },
+    {
+      "type": "header",
+      "content": "Hexagon artwork"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a photo to replace the hexagon wall. The colors below only affect the SVG artwork."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero photo"
+    },
+    {
+      "type": "text",
+      "id": "hex_alt",
+      "label": "Hexagon artwork description",
+      "default": "Hexagon wall panels in red, grey and black, like the shop walls"
+    },
+    {
+      "type": "color",
+      "id": "hex_red",
+      "label": "Hexagon red",
+      "default": "#E4545B"
+    },
+    {
+      "type": "color",
+      "id": "hex_gray",
+      "label": "Hexagon grey",
+      "default": "#B9BCC2"
+    },
+    {
+      "type": "color",
+      "id": "hex_dark",
+      "label": "Hexagon dark panel",
+      "default": "#3A3633"
+    },
+    {
+      "type": "color",
+      "id": "hex_light",
+      "label": "Hexagon light outline",
+      "default": "#F7F3E8"
+    },
+    {
+      "type": "color",
+      "id": "hex_ink",
+      "label": "Hexagon center",
+      "default": "#25211D"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero.presets.name"
+    }
+  ]
+}
+{% endschema %}

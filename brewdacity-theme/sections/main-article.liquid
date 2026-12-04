@@ -1,0 +1,65 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- liquid
+  assign article_date = article.published_at | date: '%b %-d, %Y'
+  assign article_image_alt = article.image.alt | default: article.title
+  assign article_author = article.author | escape
+  assign blog_title_escaped = blog.title | escape
+-%}
+<article class="section">
+  <div class="wrap">
+    <header class="article__header">
+      <p class="article__meta">
+        {{ 'blogs.posted' | t: date: article_date }}
+        — {{ 'blogs.by' | t: author: article_author }}
+      </p>
+      <h1 class="page-hero__title">{{ article.title | escape }}</h1>
+    </header>
+
+    {%- if article.image != blank -%}
+      <div class="article__image">
+        {{ article.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '480, 720, 960, 1200, 1400',
+            sizes: '(min-width: 861px) 900px, 90vw',
+            alt: article_image_alt
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="article__body rte">
+      {{ article.content }}
+    </div>
+
+    {%- if article.tags.size > 0 -%}
+      <div class="article-tags">
+        {%- for tag in article.tags -%}
+          <a class="filter-chip" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="customer-links">
+      <a href="{{ blog.url }}">{{ 'blogs.back' | t: title: blog_title_escaped }}</a>
+      {%- if blog.previous_article -%}
+        <a href="{{ blog.previous_article.url }}">← {{ blog.previous_article.title | escape }}</a>
+      {%- endif -%}
+      {%- if blog.next_article -%}
+        <a href="{{ blog.next_article.url }}">{{ blog.next_article.title | escape }} →</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "settings": []
+}
+{% endschema %}

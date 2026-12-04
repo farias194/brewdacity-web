@@ -1,0 +1,74 @@
+{%- if product != blank -%}
+  {%- liquid
+    assign card_image = product.featured_image
+    assign card_alt = card_image.alt | default: product.title
+    assign loading_mode = loading | default: 'lazy'
+    assign has_one_variant = false
+    if product.variants.size == 1
+      assign has_one_variant = true
+    endif
+    assign quick_variant = product.selected_or_first_available_variant
+  -%}
+
+  <article class="pcard">
+    <a class="pcard__media" href="{{ product.url }}" aria-label="{{ 'product.view_product' | t: title: product.title | escape }}" tabindex="-1">
+      {%- if card_image != blank -%}
+        {{ card_image
+          | image_url: width: 700
+          | image_tag:
+            loading: loading_mode,
+            widths: '180, 240, 320, 420, 560, 700',
+            sizes: '(min-width: 1200px) 280px, (min-width: 861px) 30vw, 44vw',
+            class: 'pcard__image',
+            alt: card_alt
+        }}
+      {%- else -%}
+        <span class="pcard__placeholder" aria-hidden="true">
+          {{ 'product.no_image' | t }}
+        </span>
+      {%- endif -%}
+    </a>
+
+    <div class="pcard__body">
+      <h3 class="pcard__title">
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      </h3>
+
+      <div class="pcard__status">
+        {% render 'product-status', product: product %}
+      </div>
+
+      <div class="pcard__bottom">
+        {% render 'price', price: product.price, compare_at: product.compare_at_price, varies: product.price_varies %}
+
+        {%- if product.available -%}
+          {%- if has_one_variant and quick_variant != nil -%}
+            <form
+              method="post"
+              action="{{ routes.cart_add_url }}"
+              data-add-to-cart
+              data-product-title="{{ product.title | escape }}"
+              data-loading-label="{{ 'general.loading' | t | escape }}"
+              data-added-message="{{ 'cart.added' | t | escape }}"
+            >
+              <input type="hidden" name="id" value="{{ quick_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+              <button class="button button--small button--ink" type="submit" data-add-button>
+                <span data-add-label>{{ 'product.add_to_cart' | t }}</span>
+              </button>
+            </form>
+          {%- else -%}
+            <a class="button button--small button--outline" href="{{ product.url }}">
+              {{ 'product.choose_variant' | t }}
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          <a class="button button--small button--outline" href="{{ product.url }}">
+            {{ 'product.sold_out' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </article>
+{%- endif -%}

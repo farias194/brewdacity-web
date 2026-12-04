@@ -1,0 +1,31 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+<section class="section">
+  <div class="wrap">
+    {%- if section.settings.show_title -%}
+      <div class="page-hero">
+        <h1 class="page-hero__title">{{ page.title | escape }}</h1>
+      </div>
+    {%- endif -%}
+    <div class="page-content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

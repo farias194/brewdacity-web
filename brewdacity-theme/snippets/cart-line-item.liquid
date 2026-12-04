@@ -1,0 +1,84 @@
+{%- liquid
+  assign id_prefix = 'Page'
+  if context == 'drawer'
+    assign id_prefix = 'Drawer'
+  endif
+  assign quantity_id = id_prefix | append: '-Qty-' | append: item.index
+  assign item_image = item.image
+-%}
+<li class="cart-line" data-cart-line="{{ item.index }}">
+  <a class="cart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item_image != blank -%}
+      {{ item_image
+        | image_url: width: 200
+        | image_tag:
+          loading: 'lazy',
+          widths: '80, 120, 160, 200',
+          sizes: '80px',
+          class: 'cart-line__image',
+          alt: item_image.alt | default: item.product.title
+      }}
+    {%- else -%}
+      <span class="cart-line__placeholder" aria-hidden="true"></span>
+    {%- endif -%}
+  </a>
+
+  <div class="cart-line__body">
+    <div class="cart-line__head">
+      <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+      <span class="cart-line__price">{{ item.final_line_price | money }}</span>
+    </div>
+
+    {%- unless item.variant.title == 'Default Title' -%}
+      <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+    {%- endunless -%}
+
+    {%- if item.original_line_price > item.final_line_price -%}
+      <p class="cart-line__discount">
+        <s>{{ item.original_line_price | money }}</s>
+        <span class="visually-hidden">{{ 'price.sale' | t }}</span>
+      </p>
+    {%- endif -%}
+
+    <div class="cart-line__actions">
+      <div class="quantity">
+        <button
+          class="quantity__button"
+          type="button"
+          data-cart-qty-button
+          data-line="{{ item.index }}"
+          data-delta="-1"
+          aria-label="{{ 'general.decrease_quantity' | t: title: item.product.title | escape }}"
+        >
+          {% render 'icon', name: 'minus' %}
+        </button>
+        <label class="visually-hidden" for="{{ quantity_id }}">{{ 'general.quantity' | t }}</label>
+        <input
+          id="{{ quantity_id }}"
+          class="quantity__input"
+          type="number"
+          name="updates[]"
+          value="{{ item.quantity }}"
+          min="0"
+          inputmode="numeric"
+          data-cart-qty
+          data-line="{{ item.index }}"
+        >
+        <button
+          class="quantity__button"
+          type="button"
+          data-cart-qty-button
+          data-line="{{ item.index }}"
+          data-delta="1"
+          aria-label="{{ 'general.increase_quantity' | t: title: item.product.title | escape }}"
+        >
+          {% render 'icon', name: 'plus' %}
+        </button>
+      </div>
+
+      <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-cart-remove="{{ item.index }}">
+        {{ 'cart.remove' | t }}
+      </a>
+    </div>
+  </div>
+</li>

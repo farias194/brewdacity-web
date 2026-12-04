@@ -1,0 +1,501 @@
+{%- liquid
+  assign source_collection = section.settings.collection
+  assign featured = section.settings.featured_product
+  assign rail_products = nil
+
+  if source_collection != blank
+    assign rail_products = source_collection.products | slice: 0, 8
+  endif
+
+  assign rail_product_count = 0
+  if rail_products != nil
+    assign rail_product_count = rail_products.size
+  endif
+
+  assign has_config = false
+  if featured != blank or source_collection != blank
+    assign has_config = true
+  endif
+
+  assign show_demo = false
+  unless has_config
+    assign show_demo = true
+  endunless
+
+  assign demo_link = section.settings.demo_link | default: routes.all_products_collection_url
+  assign demo_block_count = 0
+  for block in section.blocks
+    if block.type == 'demo'
+      assign demo_block_count = demo_block_count | plus: 1
+    endif
+  endfor
+
+  assign preorder_label = settings.status_label_preorder
+  if preorder_label == blank
+    assign preorder_label = 'product.status.preorder' | t
+  endif
+  assign ok_label = settings.status_label_ok
+  if ok_label == blank
+    assign ok_label = 'product.status.in_stock' | t
+  endif
+  assign low_label = settings.status_label_low
+  if low_label == blank
+    assign low_label = 'product.status.low_stock' | t
+  endif
+
+  if featured == blank and rail_product_count > 0
+    assign featured = rail_products.first
+  endif
+
+  assign game_string = '|'
+
+  if show_demo
+    for block in section.blocks
+      if block.type == 'demo'
+        assign demo_game = block.settings.game | strip
+        if demo_game != blank
+          assign game_check = '|' | append: demo_game | append: '|'
+          unless game_string contains game_check
+            assign game_string = game_string | append: demo_game | append: '|'
+          endunless
+        endif
+      endif
+    endfor
+  endif
+
+  assign game_list = ''
+  assign game_count = 0
+-%}
+
+{%- if rail_product_count > 0 -%}
+  {%- for product in rail_products -%}
+    {%- capture product_games -%}{%- render 'product-games', product: product -%}{%- endcapture -%}
+    {%- assign product_games = product_games | strip -%}
+    {%- if product_games != blank -%}
+      {%- assign game_items = product_games | split: '|' -%}
+      {%- for game in game_items -%}
+        {%- assign game_check = '|' | append: game | append: '|' -%}
+        {%- unless game_string contains game_check -%}
+          {%- assign game_string = game_string | append: game | append: '|' -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign game_list = game_string | split: '|' -%}
+{%- assign game_count = 0 -%}
+{%- for game in game_list -%}
+  {%- if game != blank -%}
+    {%- assign game_count = game_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section class="section section--drop" id="shop" data-preorder>
+  <div class="wrap featured-grid{% if featured == blank %} featured-grid--no-featured{% endif %}">
+    {%- if featured != blank -%}
+      <article class="featured-card">
+        <div class="featured-card__media">
+          {%- if featured.featured_image != blank -%}
+            {%- assign featured_alt = featured.featured_image.alt | default: featured.title -%}
+            {{ featured.featured_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                widths: '320, 480, 640, 800, 900',
+                sizes: '(min-width: 861px) 55vw, 90vw',
+                class: 'featured-card__image',
+                alt: featured_alt
+            }}
+          {%- else -%}
+            <div class="card-art" aria-hidden="true">
+              <span class="card-art__card"></span>
+              <span class="card-art__card"></span>
+              <span class="card-art__card"></span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="featured-card__status">
+          {% render 'product-status', product: featured, show_date: true %}
+        </div>
+
+        <h2 class="featured-card__title">
+          <a href="{{ featured.url }}">{{ featured.title | escape }}</a>
+        </h2>
+
+        <div class="featured-card__row">
+          {% render 'price', price: featured.price, compare_at: featured.compare_at_price, varies: featured.price_varies %}
+
+          {%- assign featured_variant = featured.selected_or_first_available_variant -%}
+          {%- if featured.available and featured.variants.size == 1 and featured_variant != nil -%}
+            <form
+              method="post"
+              action="{{ routes.cart_add_url }}"
+              data-add-to-cart
+              data-product-title="{{ featured.title | escape }}"
+              data-loading-label="{{ 'general.loading' | t | escape }}"
+              data-added-message="{{ 'cart.added' | t | escape }}"
+            >
+              <input type="hidden" name="id" value="{{ featured_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+              <button class="button button--ink" type="submit" data-add-button>
+                <span data-add-label>{{ section.settings.cta_label | escape }}</span>
+              </button>
+            </form>
+          {%- else -%}
+            <a class="button button--ink" href="{{ featured.url }}">
+              {{ section.settings.cta_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- elsif show_demo -%}
+      <article class="featured-card">
+        <div class="featured-card__media">
+          <div class="card-art" aria-hidden="true">
+            <span class="card-art__card"></span>
+            <span class="card-art__card"></span>
+            <span class="card-art__card"></span>
+          </div>
+        </div>
+        <span class="tag tag--preorder">{{ preorder_label }}</span>
+        <h2 class="featured-card__title">
+          <a href="{{ demo_link }}">{{ section.settings.demo_title | escape }}</a>
+        </h2>
+        <div class="featured-card__row">
+          <span class="featured-card__price">{{ section.settings.demo_price | escape }}</span>
+          <a class="button button--ink" href="{{ demo_link }}">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        </div>
+      </article>
+    {%- endif -%}
+
+    <div class="preorder-rail">
+      <h2 class="preorder-rail__title">{{ section.settings.heading | escape }}</h2>
+
+      {%- assign show_filter_chips = false -%}
+      {%- if game_count > 0 -%}
+        {%- assign show_filter_chips = true -%}
+      {%- endif -%}
+      {%- if section.settings.show_filters and show_filter_chips -%}
+        <div class="chips" role="group" aria-label="{{ 'collection.filters' | t }}">
+          <button class="chip" type="button" data-filter-chip data-game="all" aria-pressed="true">
+            {{ section.settings.all_label | escape }}
+          </button>
+          {%- for game in game_list -%}
+            {%- if game != blank -%}
+              <button
+                class="chip"
+                type="button"
+                data-filter-chip
+                data-game="{{ game | escape }}"
+                aria-pressed="false"
+              >{{ game | escape }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- assign show_sort_control = false -%}
+      {%- if rail_product_count > 1 -%}
+        {%- assign show_sort_control = true -%}
+      {%- elsif show_demo and demo_block_count > 1 -%}
+        {%- assign show_sort_control = true -%}
+      {%- endif -%}
+      {%- if section.settings.show_sort and show_sort_control -%}
+        <div class="sort-row">
+          <label for="PreorderSort-{{ section.id }}">
+            {{ 'collection.sort_by' | t }}
+            <select id="PreorderSort-{{ section.id }}" data-preorder-sort>
+              <option value="release">{{ section.settings.sort_release_label | escape }}</option>
+              <option value="price">{{ section.settings.sort_price_label | escape }}</option>
+            </select>
+          </label>
+        </div>
+      {%- endif -%}
+
+      <div class="preorder-list" data-preorder-list>
+        {%- if show_demo -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'demo' -%}
+              {%- assign demo_status_label = preorder_label -%}
+              {%- assign demo_status_class = 'preorder' -%}
+              {%- if block.settings.status == 'ok' -%}
+                {%- assign demo_status_label = ok_label -%}
+                {%- assign demo_status_class = 'ok' -%}
+              {%- elsif block.settings.status == 'low' -%}
+                {%- assign demo_status_label = low_label -%}
+                {%- assign demo_status_class = 'low' -%}
+              {%- endif -%}
+              {%- assign demo_price_cents = block.settings.price | remove: '$' | remove: ',' | strip | times: 100 | round -%}
+
+              <div
+                class="preorder-item"
+                data-games="{{ block.settings.game | escape }}"
+                data-release="{{ forloop.index }}"
+                data-price="{{ demo_price_cents }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="preorder-item__main">
+                  <a class="preorder-item__title" href="{{ demo_link }}">{{ block.settings.title | escape }}</a>
+                  <div class="preorder-item__meta">
+                    <span class="tag tag--{{ demo_status_class }}">{{ demo_status_label }}</span>
+                    <span class="preorder-item__price">{{ block.settings.price | escape }}</span>
+                  </div>
+                </div>
+                <div class="preorder-item__action">
+                  <a class="button button--small button--ink" href="{{ demo_link }}">{{ section.settings.rail_add_label | escape }}</a>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif rail_product_count > 0 -%}
+          {%- for product in rail_products -%}
+            {%- capture product_games -%}
+              {%- render 'product-games', product: product -%}
+            {%- endcapture -%}
+            {%- assign product_games = product_games | strip -%}
+            {%- assign release_date = product.metafields.custom.release_date.value -%}
+            {%- assign release_timestamp = release_date | date: '%s' | plus: 0 -%}
+
+            <div
+              class="preorder-item"
+              data-games="{{ product_games | escape }}"
+              data-release="{{ release_timestamp }}"
+              data-price="{{ product.price }}"
+            >
+              <div class="preorder-item__main">
+                <a class="preorder-item__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+                <div class="preorder-item__meta">
+                  {% render 'product-status', product: product, show_date: true %}
+                  {% render 'price', price: product.price, compare_at: product.compare_at_price, varies: product.price_varies %}
+                </div>
+              </div>
+              <div class="preorder-item__action">
+                {%- if product.available and product.variants.size == 1 and product.selected_or_first_available_variant != nil -%}
+                  <form
+                    method="post"
+                    action="{{ routes.cart_add_url }}"
+                    data-add-to-cart
+                    data-product-title="{{ product.title | escape }}"
+                    data-loading-label="{{ 'general.loading' | t | escape }}"
+                    data-added-message="{{ 'cart.added' | t | escape }}"
+                  >
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+                    <button class="button button--small button--ink" type="submit" data-add-button>
+                      <span data-add-label>{{ section.settings.rail_add_label | escape }}</span>
+                    </button>
+                  </form>
+                {%- elsif product.available -%}
+                  <a class="button button--small button--outline" href="{{ product.url }}">
+                    {{ 'product.choose_variant' | t }}
+                  </a>
+                {%- else -%}
+                  <a class="button button--small button--outline" href="{{ product.url }}">
+                    {{ 'product.sold_out' | t }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="preorder-empty">
+            <p>{{ 'collection.empty' | t }}</p>
+            <p class="small">{{ 'collection.empty_note' | t }}</p>
+            <a class="button button--outline" href="{{ routes.all_products_collection_url }}">
+              {{ 'collection.browse' | t }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_preorder.name",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Big card"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured product"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Big card button label",
+      "default": "Reserve yours"
+    },
+    {
+      "type": "header",
+      "content": "More to grab"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More to grab"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "rail_add_label",
+      "label": "List button label",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All filter label",
+      "default": "All"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show game filters",
+      "default": true,
+      "info": "Chips come from product tags that start with 'game:' or the custom.game metafield."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sorting",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sort_release_label",
+      "label": "Release date option label",
+      "default": "Release date"
+    },
+    {
+      "type": "text",
+      "id": "sort_price_label",
+      "label": "Price option label",
+      "default": "Price, low to high"
+    },
+    {
+      "type": "header",
+      "content": "Demo preview"
+    },
+    {
+      "type": "paragraph",
+      "content": "These fields and the 'Demo list item' blocks are only shown when no featured product and no collection are selected. They make the empty preview match the approved design, and every value is editable."
+    },
+    {
+      "type": "text",
+      "id": "demo_title",
+      "label": "Demo featured product title",
+      "default": "Pokémon booster box"
+    },
+    {
+      "type": "text",
+      "id": "demo_price",
+      "label": "Demo featured product price",
+      "default": "$145.00"
+    },
+    {
+      "type": "url",
+      "id": "demo_link",
+      "label": "Demo link",
+      "info": "Used by the demo card and rows. Leave blank to link to all products."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "demo",
+      "name": "Demo list item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "One Piece booster box"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$110.00"
+        },
+        {
+          "type": "text",
+          "id": "game",
+          "label": "Game",
+          "default": "One Piece"
+        },
+        {
+          "type": "select",
+          "id": "status",
+          "label": "Status",
+          "options": [
+            { "value": "preorder", "label": "Preorder" },
+            { "value": "ok", "label": "In stock" },
+            { "value": "low", "label": "Low stock" }
+          ],
+          "default": "preorder"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_preorder.presets.name",
+      "blocks": [
+        {
+          "type": "demo",
+          "settings": {
+            "title": "One Piece booster box",
+            "price": "$110.00",
+            "game": "One Piece",
+            "status": "preorder"
+          }
+        },
+        {
+          "type": "demo",
+          "settings": {
+            "title": "Magic play booster box",
+            "price": "$130.00",
+            "game": "Magic",
+            "status": "ok"
+          }
+        },
+        {
+          "type": "demo",
+          "settings": {
+            "title": "Lorcana booster box",
+            "price": "$125.00",
+            "game": "Lorcana",
+            "status": "low"
+          }
+        },
+        {
+          "type": "demo",
+          "settings": {
+            "title": "Pokémon elite trainer box",
+            "price": "$55.00",
+            "game": "Pokémon",
+            "status": "ok"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

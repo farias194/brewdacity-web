@@ -1,0 +1,104 @@
+{%- liquid
+  assign icon_class = 'icon'
+  if class != blank
+    assign icon_class = icon_class | append: ' ' | append: class
+  endif
+-%}
+{%- case name -%}
+  {%- when 'cart' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"></path>
+      <circle cx="10" cy="20" r="1.5"></circle>
+      <circle cx="18" cy="20" r="1.5"></circle>
+    </svg>
+  {%- when 'menu' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+  {%- when 'close' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  {%- when 'search' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m16.5 16.5 4 4"></path>
+    </svg>
+  {%- when 'arrow-right' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M4 12h15M13 6l6 6-6 6"></path>
+    </svg>
+  {%- when 'chevron-down' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  {%- when 'instagram' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+      <circle cx="12" cy="12" r="4"></circle>
+      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+    </svg>
+  {%- when 'discord' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M19.3 5.4A17 17 0 0 0 15.2 4l-.5 1a15.7 15.7 0 0 0-5.4 0L8.8 4a17 17 0 0 0-4.1 1.4C2 9.2 1.3 12.9 1.6 16.5a17.3 17.3 0 0 0 5.1 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.9 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17.3 17.3 0 0 0 5.1-2.6c.4-4.2-.7-7.9-2.1-11.1ZM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"></path>
+    </svg>
+  {%- when 'facebook' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"></path>
+    </svg>
+  {%- when 'star' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"></path>
+    </svg>
+  {%- when 'plus' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+  {%- when 'minus' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M5 12h14"></path>
+    </svg>
+  {%- when 'print' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M7 8V3h10v5"></path>
+      <rect x="3" y="8" width="18" height="8" rx="2"></rect>
+      <path d="M7 14h10v7H7z"></path>
+    </svg>
+  {%- when 'external' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M14 4h6v6M20 4 11 13"></path>
+      <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path>
+    </svg>
+  {%- when 'clock' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </svg>
+  {%- when 'pin' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"></path>
+      <circle cx="12" cy="10" r="2.8"></circle>
+    </svg>
+  {%- when 'phone' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M6.6 3h2.2l1.5 4-2 1.4a13.4 13.4 0 0 0 5.3 5.3l1.4-2 4 1.5v2.2A2.6 2.6 0 0 1 16.4 18 13.6 13.6 0 0 1 6 7.6 2.6 2.6 0 0 1 6.6 3Z"></path>
+    </svg>
+  {%- when 'mail' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="m4 7 8 6 8-6"></path>
+    </svg>
+  {%- when 'check' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m4 12 5 5L20 6"></path>
+    </svg>
+  {%- when 'ticket' -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3v3Z"></path>
+      <path d="M13 6v12" stroke-dasharray="2 3"></path>
+    </svg>
+  {%- else -%}
+    <svg class="{{ icon_class }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"></circle>
+    </svg>
+{%- endcase -%}

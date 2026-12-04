@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Product smoke</title></head>
+<body>
+  <section class="section" data-product-root data-add-label-default="Add to cart" data-sold-out-label="Sold out">
+    <div class="product__price">
+      <span data-product-price>$10.00</span>
+      <s data-product-compare hidden></s>
+    </div>
+    <script type="application/json" data-product-variants>[{"id":1,"options":["A"],"price":1000,"compare_at_price":null,"available":true},{"id":2,"options":["B"],"price":2000,"compare_at_price":2500,"available":false}]</script>
+    <form class="product-form" data-product-form data-add-to-cart data-product-title="Test">
+      <input type="hidden" name="id" value="1">
+      <select data-option-select><option value="A" selected>A</option><option value="B">B</option></select>
+      <input type="number" data-quantity value="1" min="1">
+      <button type="button" data-quantity-minus>-</button>
+      <button type="button" data-quantity-plus>+</button>
+      <button type="submit" data-add-button><span data-add-label>Add to cart</span></button>
+    </form>
+    <div class="gallery"><div data-gallery-main><img alt="Main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></div>
+      <button data-gallery-thumb data-media-src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-media-alt="Other" aria-pressed="true"><img alt="Thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></button>
+    </div>
+  </section>
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', function (e) { window.__errors.push(String(e.message)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__errors.push(String(e.reason)); });
+    window.Shopify = { currency: { active: 'USD' }, routes: { root: '/' } };
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        try {
+          var select = document.querySelector('[data-option-select]');
+          var id = document.querySelector('[name="id"]');
+          var price = document.querySelector('[data-product-price]');
+          var compare = document.querySelector('[data-product-compare]');
+          var label = document.querySelector('[data-add-label]');
+          var add = document.querySelector('[data-add-button]');
+          var qty = document.querySelector('[data-quantity]');
+          var initial = { price: price.textContent, id: id.value, label: label.textContent, disabled: add.disabled };
+          select.value = 'B';
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          var after = { price: price.textContent, compareHidden: compare.hidden, compare: compare.textContent, id: id.value, label: label.textContent, disabled: add.disabled };
+          document.querySelector('[data-quantity-plus]').click();
+          document.querySelector('[data-quantity-plus]').click();
+          document.querySelector('[data-quantity-minus]').click();
+          document.body.setAttribute('data-js-status', JSON.stringify({
+            errors: window.__errors, initial: initial, after: after, qty: qty.value,
+            url: window.location.search, mainSrc: document.querySelector('[data-gallery-main] img').getAttribute('src') ? 'set' : 'empty'
+          }));
+        } catch (error) {
+          document.body.setAttribute('data-js-status', JSON.stringify({ errors: window.__errors.concat(String(error)) }));
+        }
+      }, 250);
+    });
+  </script>
+  <script src="../brewdacity-theme/assets/product.js" defer></script>
+</body>
+</html>

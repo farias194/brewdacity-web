@@ -1,0 +1,47 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- liquid
+  assign expiry_date = ''
+  if gift_card.expires_on != blank
+    assign expiry_date = gift_card.expires_on | date: '%b %-d, %Y'
+  endif
+-%}
+<div class="gift-card">
+  <h1>{{ 'gift_card.title' | t }}</h1>
+
+  <p class="gift-card__balance">{{ gift_card.balance | money }}</p>
+
+  <p>
+    {%- if gift_card.expired -%}
+      <span class="tag tag--low">{{ 'gift_card.expired' | t }}</span>
+    {%- elsif gift_card.enabled -%}
+      <span class="tag tag--ok">{{ 'gift_card.active' | t }}</span>
+    {%- else -%}
+      <span class="tag tag--sold">{{ 'gift_card.used' | t }}</span>
+    {%- endif -%}
+  </p>
+
+  <p>{{ 'gift_card.code' | t }}</p>
+  <p class="gift-card__code">{{ gift_card.code | escape }}</p>
+
+  {%- if expiry_date != blank -%}
+    <p>{{ 'gift_card.expires' | t: date: expiry_date }}</p>
+  {%- endif -%}
+
+  <p>{{ 'gift_card.instructions' | t }}</p>
+
+  <div class="gift-card__actions">
+    <button class="button button--ink" type="button" data-print-gift-card>{{ 'gift_card.print' | t }}</button>
+    <a class="button button--outline" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_gift_card.name",
+  "settings": []
+}
+{% endschema %}

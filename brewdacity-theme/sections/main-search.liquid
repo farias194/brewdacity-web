@@ -1,0 +1,83 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+{%- assign search_terms = search.terms | escape -%}
+<section class="section search-page">
+  <div class="wrap">
+    <h1 class="page-hero__title">{{ 'search.title' | t }}</h1>
+
+    <form class="search-page__form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="SearchInput">{{ 'search.title' | t }}</label>
+      <input
+        id="SearchInput"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        autocomplete="off"
+      >
+      <button class="button button--ink" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="search-page__summary">
+          {{ 'search.results' | t: count: search.results_count, terms: search_terms }}
+        </p>
+
+        {%- paginate search.results by section.settings.results_per_page -%}
+          <div class="product-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                {%- assign result_text = item.excerpt_or_content | default: item.content -%}
+                <a class="search-result" href="{{ item.url }}">
+                  <span class="search-result__type">
+                    {%- case item.object_type -%}
+                      {%- when 'page' -%}{{ 'search.types.page' | t }}
+                      {%- when 'article' -%}{{ 'search.types.article' | t }}
+                      {%- else -%}{{ item.object_type | capitalize }}
+                    {%- endcase -%}
+                  </span>
+                  <h2 class="search-result__title">{{ item.title | escape }}</h2>
+                  {%- if result_text != blank -%}
+                    <p class="search-result__text">{{ result_text | strip_html | truncate: 140 | escape }}</p>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="empty-state">
+          <h2>{{ 'search.no_results' | t: terms: search_terms }}</h2>
+          <p>{{ 'search.no_results_note' | t }}</p>
+          <a class="button button--outline" href="{{ routes.all_products_collection_url }}">
+            {{ 'collection.browse' | t }}
+          </a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "Results per page",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

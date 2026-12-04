@@ -1,0 +1,73 @@
+{% comment %}
+  Placeholder template: functional, styled with the Brewdacity tokens, and kept
+  intentionally simple for a later design pass. Do not treat this markup as the
+  final visual design for this page type.
+{% endcomment %}
+<section class="section">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1 class="page-hero__title">{{ blog.title | escape }}</h1>
+    </div>
+
+    {%- paginate blog.articles by section.settings.articles_per_page -%}
+      {%- if blog.articles.size > 0 -%}
+        <div class="blog-grid">
+          {%- for article in blog.articles -%}
+            <article class="article-card">
+              {%- if article.image != blank -%}
+                {%- assign article_alt = article.image.alt | default: article.title -%}
+                <a class="article-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+                  {{ article.image
+                    | image_url: width: 900
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '320, 480, 640, 800, 900',
+                      sizes: '(min-width: 1100px) 33vw, (min-width: 861px) 50vw, 90vw',
+                      alt: article_alt
+                  }}
+                </a>
+              {%- endif -%}
+              <div class="article-card__body">
+                <p class="article-card__meta">
+                  {{ article.published_at | date: '%b %-d, %Y' }}
+                </p>
+                <h2 class="article-card__title">
+                  <a href="{{ article.url }}">{{ article.title | escape }}</a>
+                </h2>
+                {%- if article.excerpt_or_content != blank -%}
+                  <p>{{ article.excerpt_or_content | strip_html | truncate: 120 | escape }}</p>
+                {%- endif -%}
+                <a class="button button--small button--outline" href="{{ article.url }}">
+                  {{ 'blogs.read_more' | t }}
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state">
+          <h2>{{ 'blogs.empty' | t }}</h2>
+          <a class="button button--outline" href="{{ routes.root_url }}">{{ 'not_found.shop' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Posts per page",
+      "min": 6,
+      "max": 24,
+      "step": 6,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

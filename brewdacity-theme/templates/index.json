@@ -1,0 +1,280 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "featured_preorder": {
+      "type": "featured-preorder",
+      "blocks": {
+        "demo_one_piece": {
+          "type": "demo",
+          "settings": {
+            "title": "One Piece booster box",
+            "price": "$110.00",
+            "game": "One Piece",
+            "status": "preorder"
+          }
+        },
+        "demo_magic": {
+          "type": "demo",
+          "settings": {
+            "title": "Magic play booster box",
+            "price": "$130.00",
+            "game": "Magic",
+            "status": "ok"
+          }
+        },
+        "demo_lorcana": {
+          "type": "demo",
+          "settings": {
+            "title": "Lorcana booster box",
+            "price": "$125.00",
+            "game": "Lorcana",
+            "status": "low"
+          }
+        },
+        "demo_pokemon": {
+          "type": "demo",
+          "settings": {
+            "title": "Pokémon elite trainer box",
+            "price": "$55.00",
+            "game": "Pokémon",
+            "status": "ok"
+          }
+        }
+      },
+      "block_order": [
+        "demo_one_piece",
+        "demo_magic",
+        "demo_lorcana",
+        "demo_pokemon"
+      ],
+      "settings": {}
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Order online",
+            "text": "Preorder or buy sealed product any hour, at retail price."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Pick up in store",
+            "text": "We’ll let you know when your order is ready for pickup."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Stay and play",
+            "text": "Grab a drink, open your packs, find a table."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {}
+    },
+    "game_picker": {
+      "type": "game-picker",
+      "blocks": {
+        "game_pokemon": {
+          "type": "game",
+          "settings": {
+            "title": "Pokémon",
+            "color": "red",
+            "size": "large"
+          }
+        },
+        "game_one_piece": {
+          "type": "game",
+          "settings": {
+            "title": "One Piece",
+            "color": "butter",
+            "size": "wide"
+          }
+        },
+        "game_magic": {
+          "type": "game",
+          "settings": {
+            "title": "Magic",
+            "color": "cobalt",
+            "size": "small"
+          }
+        },
+        "game_lorcana": {
+          "type": "game",
+          "settings": {
+            "title": "Lorcana",
+            "color": "powder",
+            "size": "small"
+          }
+        },
+        "game_yugioh": {
+          "type": "game",
+          "settings": {
+            "title": "Yu-Gi-Oh!",
+            "color": "tomato",
+            "size": "wide"
+          }
+        },
+        "game_supplies": {
+          "type": "game",
+          "settings": {
+            "title": "Supplies",
+            "color": "surface",
+            "size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "game_pokemon",
+        "game_one_piece",
+        "game_magic",
+        "game_lorcana",
+        "game_yugioh",
+        "game_supplies"
+      ],
+      "settings": {}
+    },
+    "cafe": {
+      "type": "cafe",
+      "blocks": {
+        "drink_drip": {
+          "type": "item",
+          "settings": {
+            "name": "Drip coffee",
+            "price": "$3.00"
+          }
+        },
+        "drink_latte": {
+          "type": "item",
+          "settings": {
+            "name": "Latte",
+            "price": "$5.00"
+          }
+        },
+        "drink_black_lightning": {
+          "type": "item",
+          "settings": {
+            "name": "Black Lightning",
+            "note": "Fizzy signature with pop rocks and sparkles.",
+            "price": "$6.00"
+          }
+        },
+        "food_tres_leches": {
+          "type": "item",
+          "settings": {
+            "name": "Tres leches",
+            "price": "$5.00"
+          }
+        }
+      },
+      "block_order": [
+        "drink_drip",
+        "drink_latte",
+        "drink_black_lightning",
+        "food_tres_leches"
+      ],
+      "settings": {}
+    },
+    "events": {
+      "type": "events",
+      "blocks": {
+        "event_commander": {
+          "type": "event",
+          "settings": {
+            "day": "Sunday",
+            "title": "Commander night",
+            "description": "Casual Magic with your pod.",
+            "tag": "Free to play"
+          }
+        },
+        "event_pokemon": {
+          "type": "event",
+          "settings": {
+            "day": "Weekly",
+            "title": "Pokémon League",
+            "description": "Play, trade and earn prizes.",
+            "tag": "Prizes"
+          }
+        },
+        "event_one_piece": {
+          "type": "event",
+          "settings": {
+            "day": "Weekly",
+            "title": "One Piece play",
+            "description": "New players welcome, we’ll teach you.",
+            "tag": "All levels"
+          }
+        },
+        "proof_welcoming": {
+          "type": "proof",
+          "settings": {
+            "text": "Welcoming to all"
+          }
+        },
+        "proof_fair_prices": {
+          "type": "proof",
+          "settings": {
+            "text": "Fair prices"
+          }
+        },
+        "proof_prizing": {
+          "type": "proof",
+          "settings": {
+            "text": "Great prizing"
+          }
+        },
+        "proof_coffee": {
+          "type": "proof",
+          "settings": {
+            "text": "Good coffee"
+          }
+        }
+      },
+      "block_order": [
+        "event_commander",
+        "event_pokemon",
+        "event_one_piece",
+        "proof_welcoming",
+        "proof_fair_prices",
+        "proof_prizing",
+        "proof_coffee"
+      ],
+      "settings": {}
+    },
+    "rating": {
+      "type": "rating",
+      "settings": {}
+    },
+    "visit": {
+      "type": "visit",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "featured_preorder",
+    "how_it_works",
+    "game_picker",
+    "cafe",
+    "events",
+    "rating",
+    "visit",
+    "newsletter"
+  ]
+}
